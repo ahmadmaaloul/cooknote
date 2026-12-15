@@ -7,12 +7,13 @@ import type { Recipe } from '@/types';
 export interface RecipeCardProps {
   recipe: Recipe;
   onPress: (recipe: Recipe) => void;
+  onLongPress?: (recipe: Recipe) => void;
   isFavorite?: boolean;
   compact?: boolean;
 }
 
 /** Molécule carte de recette : image, titre, badges et durée. */
-function RecipeCardComponent({ recipe, onPress, isFavorite = false, compact = false }: RecipeCardProps) {
+function RecipeCardComponent({ recipe, onPress, onLongPress, isFavorite = false, compact = false }: RecipeCardProps) {
   const { theme } = useTheme();
   const category = CATEGORY_META[recipe.category];
   return (
@@ -20,6 +21,7 @@ function RecipeCardComponent({ recipe, onPress, isFavorite = false, compact = fa
       accessibilityRole="button"
       accessibilityLabel={`${recipe.title}, ${recipe.durationMin} minutes`}
       onPress={() => onPress(recipe)}
+      onLongPress={onLongPress ? () => onLongPress(recipe) : undefined}
       style={({ pressed }) => [
         styles.card,
         {

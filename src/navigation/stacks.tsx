@@ -1,6 +1,7 @@
 import React from 'react';
 import { createNativeStackNavigator, type NativeStackNavigationOptions } from '@react-navigation/native-stack';
 import { CategoryScreen, DiscoverScreen } from '@/screens/discover';
+import { MyRecipesScreen, RecipeFormScreen } from '@/screens/myRecipes';
 import { PlaceholderScreen } from '@/screens/PlaceholderScreen';
 import { RecipeDetailScreen } from '@/screens/recipe';
 import { ShoppingListScreen } from '@/screens/shopping';
@@ -27,8 +28,8 @@ const MyRecipesStack = createNativeStackNavigator<MyRecipesStackParamList>();
 export function MyRecipesNavigator() {
   return (
     <MyRecipesStack.Navigator>
-      <MyRecipesStack.Screen name="MyRecipes" component={PlaceholderScreen} options={{ ...rootScreenOptions, title: 'Mes recettes' }} />
-      <MyRecipesStack.Screen name="RecipeForm" component={PlaceholderScreen} options={{ title: 'Nouvelle recette' }} />
+      <MyRecipesStack.Screen name="MyRecipes" component={MyRecipesScreen} options={{ ...rootScreenOptions, title: 'Mes recettes' }} />
+      <MyRecipesStack.Screen name="RecipeForm" component={RecipeFormScreen} options={{ title: 'Nouvelle recette' }} />
       <MyRecipesStack.Screen name="RecipeDetail" component={RecipeDetailScreen} options={{ title: 'Recette' }} />
     </MyRecipesStack.Navigator>
   );
