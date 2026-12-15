@@ -1,33 +1,37 @@
-import React from 'react';
-import { StatusBar, StyleSheet, Text, View } from 'react-native';
+import React, { useMemo } from 'react';
+import { NavigationContainer } from '@react-navigation/native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { useStoresHydrated } from '@/hooks/useStoresHydrated';
+import { RootNavigator } from '@/navigation/RootNavigator';
+import { toNavigationTheme } from '@/navigation/navigationTheme';
+import { ThemeProvider, useTheme } from '@/theme';
 
-/**
- * Point d'entrée de l'application CookNote.
- * Version minimale stable : la navigation et les stores sont branchés
- * dans les branches de fonctionnalités suivantes.
- */
-function App(): React.JSX.Element {
+function AppContent() {
+  const { theme } = useTheme();
+  const hydrated = useStoresHydrated();
+  const navigationTheme = useMemo(() => toNavigationTheme(theme), [theme]);
+
+  // Tant que les stores ne sont pas réhydratés depuis MMKV, on n'affiche rien :
+  // on ne veut pas montrer l'écran de connexion à un utilisateur déjà connecté.
+  if (!hydrated) {
+    return null;
+  }
+
   return (
-    <SafeAreaProvider>
-      <StatusBar barStyle="dark-content" />
-      <View style={styles.container}>
-        <Text style={styles.title}>CookNote</Text>
-        <Text style={styles.subtitle}>Recettes · Courses · Carnet</Text>
-      </View>
-    </SafeAreaProvider>
+    <NavigationContainer theme={navigationTheme}>
+      <RootNavigator />
+    </NavigationContainer>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#FFF8F1',
-  },
-  title: { fontSize: 32, fontWeight: '800', color: '#E2572B' },
-  subtitle: { marginTop: 8, fontSize: 16, color: '#5B4B42' },
-});
+function App(): React.JSX.Element {
+  return (
+    <SafeAreaProvider>
+      <ThemeProvider>
+        <AppContent />
+      </ThemeProvider>
+    </SafeAreaProvider>
+  );
+}
 
 export default App;
