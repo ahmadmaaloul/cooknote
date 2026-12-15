@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
 import { AppText, Badge, Button, RecipeImage } from '@/components/atoms';
 import { ServingsStepper, StateView } from '@/components/molecules';
@@ -8,6 +8,7 @@ import { useUserId } from '@/hooks/useCurrentUser';
 import { useFavoriteToggle } from '@/hooks/useFavorites';
 import type { DiscoverStackParamList } from '@/navigation/types';
 import { selectRecipeDetail, useRecipesStore } from '@/store/useRecipesStore';
+import { useShoppingStore } from '@/store/useShoppingStore';
 import { CATEGORY_META, DIFFICULTY_LABELS, useTheme } from '@/theme';
 import type { Recipe } from '@/types';
 import { formatQuantity, scaleIngredients } from '@/utils/scaleQuantity';
@@ -65,6 +66,20 @@ function RecipeDetailContent({ recipe }: { recipe: Recipe }) {
   const [servings, setServings] = useState(() => clampServings(recipe.servings));
   const category = CATEGORY_META[recipe.category];
   const { isFavorite, toggle: toggleFavorite } = useFavoriteToggle(recipe.id);
+  const navigation = useNavigation();
+  const userId = useUserId();
+  const addFromRecipe = useShoppingStore(state => state.addFromRecipe);
+
+  const addToShoppingList = useCallback(() => {
+    if (!userId) {
+      return;
+    }
+    const count = addFromRecipe(userId, recipe, servings);
+    Alert.alert('Ajouté à la liste de courses', `${count} ingrédient(s) pour ${servings} personne(s).`, [
+      { text: 'Continuer', style: 'cancel' },
+      { text: 'Voir la liste', onPress: () => navigation.navigate('Main', { screen: 'ShoppingTab', params: { screen: 'ShoppingList' } }) },
+    ]);
+  }, [addFromRecipe, navigation, recipe, servings, userId]);
 
   // Quantités recalculées à l'affichage uniquement : la recette d'origine n'est pas modifiée.
   const scaledIngredients = useMemo(
@@ -94,6 +109,7 @@ function RecipeDetailContent({ recipe }: { recipe: Recipe }) {
             style={styles.flex}
           />
         </View>
+        <Button title="Ajouter à ma liste de courses" icon="🛒" onPress={addToShoppingList} style={styles.shoppingButton} />
 
         <View style={styles.sectionHeader}>
           <AppText variant="heading">Ingrédients</AppText>
@@ -130,6 +146,7 @@ const styles = StyleSheet.create({
   image: { height: 230 },
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 },
   actions: { flexDirection: 'row', gap: 10, marginTop: 18 },
+  shoppingButton: { marginTop: 10 },
   sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 24, marginBottom: 8 },
   ingredient: { flexDirection: 'row', paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth },
   flex: { flex: 1 },
