@@ -41,14 +41,6 @@ npm start
 npm run android
 ```
 
-Générer l'APK de démonstration :
-
-```bash
-cd android
-./gradlew assembleRelease          # Windows : gradlew.bat assembleRelease
-# → android/app/build/outputs/apk/release/app-release.apk
-```
-
 Commandes utiles : `npm test` (Jest), `npx tsc --noEmit` (vérification TypeScript), `npm run lint` (ESLint).
 
 **QR codes de test** : chaque recette a un QR `cooknote://recipe/{id}` (ex. `cooknote://recipe/r-001`).
@@ -162,7 +154,7 @@ aucun import de MMKV ou du JSON depuis `screens/` ou `components/`.
 
 ## Captures d'écran
 
-Voir le dossier [`docs/screenshots`](docs/screenshots).
+Les captures sont à placer dans `docs/screenshots/` (Connexion, Découvrir, Détail, Mes recettes, Courses, Carnet, Profil).
 
 ## Git et répartition des tâches
 
