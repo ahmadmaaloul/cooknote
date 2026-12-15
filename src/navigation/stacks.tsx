@@ -1,6 +1,8 @@
 import React from 'react';
 import { createNativeStackNavigator, type NativeStackNavigationOptions } from '@react-navigation/native-stack';
+import { CategoryScreen, DiscoverScreen } from '@/screens/discover';
 import { PlaceholderScreen } from '@/screens/PlaceholderScreen';
+import { RecipeDetailScreen } from '@/screens/recipe';
 import { HeaderProfileButton } from './HeaderProfileButton';
 import type { DiscoverStackParamList, JournalStackParamList, MyRecipesStackParamList, ShoppingStackParamList } from './types';
 
@@ -13,9 +15,9 @@ const DiscoverStack = createNativeStackNavigator<DiscoverStackParamList>();
 export function DiscoverNavigator() {
   return (
     <DiscoverStack.Navigator>
-      <DiscoverStack.Screen name="Discover" component={PlaceholderScreen} options={{ ...rootScreenOptions, title: 'Découvrir' }} />
-      <DiscoverStack.Screen name="Category" component={PlaceholderScreen} options={{ title: 'Catégorie' }} />
-      <DiscoverStack.Screen name="RecipeDetail" component={PlaceholderScreen} options={{ title: 'Recette' }} />
+      <DiscoverStack.Screen name="Discover" component={DiscoverScreen} options={{ ...rootScreenOptions, title: 'Découvrir' }} />
+      <DiscoverStack.Screen name="Category" component={CategoryScreen} options={{ title: 'Catégorie' }} />
+      <DiscoverStack.Screen name="RecipeDetail" component={RecipeDetailScreen} options={{ title: 'Recette' }} />
     </DiscoverStack.Navigator>
   );
 }
@@ -26,7 +28,7 @@ export function MyRecipesNavigator() {
     <MyRecipesStack.Navigator>
       <MyRecipesStack.Screen name="MyRecipes" component={PlaceholderScreen} options={{ ...rootScreenOptions, title: 'Mes recettes' }} />
       <MyRecipesStack.Screen name="RecipeForm" component={PlaceholderScreen} options={{ title: 'Nouvelle recette' }} />
-      <MyRecipesStack.Screen name="RecipeDetail" component={PlaceholderScreen} options={{ title: 'Recette' }} />
+      <MyRecipesStack.Screen name="RecipeDetail" component={RecipeDetailScreen} options={{ title: 'Recette' }} />
     </MyRecipesStack.Navigator>
   );
 }
