@@ -5,6 +5,7 @@ import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate
 import com.facebook.react.defaults.DefaultNewArchitectureEntryPoint.fabricEnabled
 import com.facebook.react.defaults.DefaultReactActivityDelegate
+import com.zoontek.rnbootsplash.RNBootSplash
 
 class MainActivity : ReactActivity() {
 
@@ -19,6 +20,8 @@ class MainActivity : ReactActivity() {
    * sinon l'application plante au retour (recommandation officielle de la librairie).
    */
   override fun onCreate(savedInstanceState: Bundle?) {
+    // Affiche le bootsplash natif jusqu'à l'appel de BootSplash.hide() côté JS.
+    RNBootSplash.init(this, R.style.BootTheme)
     super.onCreate(null)
   }
 
