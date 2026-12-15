@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import { launchImageLibrary } from 'react-native-image-picker';
 import { AppText, Button } from '@/components/atoms';
-import { getErrorMessage } from '@/repositories';
+import { getErrorMessage } from '@/utils/errors';
 import { useTheme } from '@/theme';
 import { getRecipeImageSource } from '@/utils/recipeImage';
 import { persistPhoto } from '@/utils/photoStorage';
