@@ -1,6 +1,7 @@
 import React from 'react';
 import { createNativeStackNavigator, type NativeStackNavigationOptions } from '@react-navigation/native-stack';
 import { CategoryScreen, DiscoverScreen } from '@/screens/discover';
+import { JournalEntryDetailScreen, JournalNewEntryScreen, JournalScreen } from '@/screens/journal';
 import { MyRecipesScreen, RecipeFormScreen } from '@/screens/myRecipes';
 import { PlaceholderScreen } from '@/screens/PlaceholderScreen';
 import { RecipeDetailScreen } from '@/screens/recipe';
@@ -48,9 +49,9 @@ const JournalStack = createNativeStackNavigator<JournalStackParamList>();
 export function JournalNavigator() {
   return (
     <JournalStack.Navigator>
-      <JournalStack.Screen name="Journal" component={PlaceholderScreen} options={{ ...rootScreenOptions, title: 'Carnet' }} />
-      <JournalStack.Screen name="JournalNewEntry" component={PlaceholderScreen} options={{ title: 'Nouvelle entrée' }} />
-      <JournalStack.Screen name="JournalEntryDetail" component={PlaceholderScreen} options={{ title: 'Plat réalisé' }} />
+      <JournalStack.Screen name="Journal" component={JournalScreen} options={{ ...rootScreenOptions, title: 'Carnet' }} />
+      <JournalStack.Screen name="JournalNewEntry" component={JournalNewEntryScreen} options={{ title: 'Nouvelle entrée' }} />
+      <JournalStack.Screen name="JournalEntryDetail" component={JournalEntryDetailScreen} options={{ title: 'Plat réalisé' }} />
     </JournalStack.Navigator>
   );
 }
