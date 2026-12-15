@@ -15,6 +15,8 @@ export interface RecipeListProps {
   emptyMessage?: string;
   ListHeaderComponent?: React.ReactElement | null;
   scrollEnabled?: boolean;
+  /** N'affiche aucun état vide (ex. Découvrir hors recherche). */
+  hideEmptyState?: boolean;
 }
 
 /** Organisme liste de recettes avec les états chargement / vide / erreur + Réessayer. */
@@ -29,6 +31,7 @@ export function RecipeList({
   emptyMessage,
   ListHeaderComponent,
   scrollEnabled = true,
+  hideEmptyState = false,
 }: RecipeListProps) {
   const { theme } = useTheme();
 
@@ -55,7 +58,7 @@ export function RecipeList({
       keyExtractor={item => item.id}
       renderItem={renderItem}
       ListHeaderComponent={ListHeaderComponent}
-      ListEmptyComponent={renderEmpty}
+      ListEmptyComponent={hideEmptyState ? null : renderEmpty}
       contentContainerStyle={[styles.content, { padding: theme.spacing.lg }]}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
