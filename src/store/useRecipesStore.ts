@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { getErrorMessage, isRecipeNotFoundError, recipeRepository, RecipeNotFoundError } from '@/repositories';
+import { getErrorMessage, isRecipeNotFoundError, recipeRepository } from '@/repositories';
 import type { AsyncStatus, ByUser, Category, Recipe, RecipeFormValues, RecipeSearchFilters } from '@/types';
 import { createId } from '@/utils/text';
 import { STORAGE_KEYS, zustandStorage } from './storage';
@@ -152,11 +152,8 @@ export const useRecipesStore = create<RecipesStore>()(
         if (custom) {
           return custom;
         }
-        const recipe = await recipeRepository.getById(id);
-        if (!recipe) {
-          throw new RecipeNotFoundError(id);
-        }
-        return recipe;
+        // getById lève RecipeNotFoundError si l'identifiant est inconnu.
+        return recipeRepository.getById(id);
       },
 
       addCustomRecipe: (userId, values) => {
