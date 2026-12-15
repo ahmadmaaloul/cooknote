@@ -8,3 +8,4 @@ export { CameraCaptureModal } from './CameraCaptureModal';
 export { PhotoPicker } from './PhotoPicker';
 export { IngredientsEditor } from './IngredientsEditor';
 export { StepsEditor } from './StepsEditor';
+export { RecipePickerModal } from './RecipePickerModal';
