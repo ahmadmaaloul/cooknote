@@ -9,9 +9,17 @@ import { useShoppingStore } from './useShoppingStore';
  * Stores persistés dans MMKV. L'application attend que chacun ait terminé sa
  * réhydratation avant d'afficher la navigation et de masquer le bootsplash.
  */
-export const persistedStores = [useAuthStore, useRecipesStore, useFavoritesStore, useShoppingStore, useJournalStore, useSettingsStore] as const;
+export const persistedStores = [
+  useAuthStore,
+  useRecipesStore,
+  useFavoritesStore,
+  useShoppingStore,
+  useJournalStore,
+  useSettingsStore,
+] as const;
 
-export const allStoresHydrated = (): boolean => persistedStores.every(store => store.persist.hasHydrated());
+export const allStoresHydrated = (): boolean =>
+  persistedStores.every(store => store.persist.hasHydrated());
 
 /** Appelle `callback` une fois tous les stores réhydratés. Renvoie la fonction de nettoyage. */
 export function onAllStoresHydrated(callback: () => void): () => void {

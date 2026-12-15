@@ -21,14 +21,32 @@ export function RootNavigator() {
       {isAuthenticated ? (
         <Stack.Group>
           <Stack.Screen name="Main" component={AppTabs} />
-          <Stack.Screen name="Profile" component={ProfileScreen} options={{ headerShown: true, title: 'Profil' }} />
-          <Stack.Group screenOptions={{ presentation: 'modal', headerShown: true }}>
-            <Stack.Screen name="ScanQr" component={ScanQrScreen} options={{ title: 'Scanner un QR code' }} />
-            <Stack.Screen name="ShareRecipe" component={ShareRecipeScreen} options={{ title: 'Partager la recette' }} />
+          <Stack.Screen
+            name="Profile"
+            component={ProfileScreen}
+            options={{ headerShown: true, title: 'Profil' }}
+          />
+          <Stack.Group
+            screenOptions={{ presentation: 'modal', headerShown: true }}
+          >
+            <Stack.Screen
+              name="ScanQr"
+              component={ScanQrScreen}
+              options={{ title: 'Scanner un QR code' }}
+            />
+            <Stack.Screen
+              name="ShareRecipe"
+              component={ShareRecipeScreen}
+              options={{ title: 'Partager la recette' }}
+            />
           </Stack.Group>
         </Stack.Group>
       ) : (
-        <Stack.Screen name="Auth" component={AuthStack} options={{ animationTypeForReplace: 'pop' }} />
+        <Stack.Screen
+          name="Auth"
+          component={AuthStack}
+          options={{ animationTypeForReplace: 'pop' }}
+        />
       )}
     </Stack.Navigator>
   );

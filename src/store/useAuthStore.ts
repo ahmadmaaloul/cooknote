@@ -1,9 +1,20 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { AsyncStatus, LoginInput, PublicUser, RegisterInput, Session, User } from '@/types';
+import type {
+  AsyncStatus,
+  LoginInput,
+  PublicUser,
+  RegisterInput,
+  Session,
+  User,
+} from '@/types';
 import { generateSalt, hashPassword, verifyPassword } from '@/utils/password';
 import { createId } from '@/utils/text';
-import { hasErrors, validateRegister, type FieldErrors } from '@/utils/validators';
+import {
+  hasErrors,
+  validateRegister,
+  type FieldErrors,
+} from '@/utils/validators';
 import { STORAGE_KEYS, zustandStorage } from './storage';
 
 /** Message volontairement générique : on ne révèle pas si l'email existe. */
@@ -12,7 +23,8 @@ export const EMAIL_ALREADY_USED = 'Cet email est déjà utilisé.';
 
 /** Petite latence simulée pour afficher l'état « loading » (hash + accès disque). */
 const AUTH_DELAY_MS = 400;
-const wait = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
+const wait = (ms: number) =>
+  new Promise<void>(resolve => setTimeout(resolve, ms));
 
 const normalizeEmail = (email: string) => email.trim().toLowerCase();
 
@@ -35,7 +47,10 @@ interface AuthActions {
 
 export type AuthStore = AuthState & AuthActions;
 
-const startSession = (userId: string): Session => ({ userId, startedAt: new Date().toISOString() });
+const startSession = (userId: string): Session => ({
+  userId,
+  startedAt: new Date().toISOString(),
+});
 
 export const useAuthStore = create<AuthStore>()(
   persist(
@@ -52,11 +67,21 @@ export const useAuthStore = create<AuthStore>()(
 
         const fieldErrors = validateRegister(input);
         const email = normalizeEmail(input.email);
-        if (!fieldErrors.email && get().accounts.some(account => account.email === email)) {
+        if (
+          !fieldErrors.email &&
+          get().accounts.some(account => account.email === email)
+        ) {
           fieldErrors.email = EMAIL_ALREADY_USED;
         }
         if (hasErrors(fieldErrors)) {
-          set({ status: 'error', fieldErrors, error: fieldErrors.email === EMAIL_ALREADY_USED ? EMAIL_ALREADY_USED : null });
+          set({
+            status: 'error',
+            fieldErrors,
+            error:
+              fieldErrors.email === EMAIL_ALREADY_USED
+                ? EMAIL_ALREADY_USED
+                : null,
+          });
           return false;
         }
 
@@ -77,7 +102,10 @@ export const useAuthStore = create<AuthStore>()(
           }));
           return true;
         } catch {
-          set({ status: 'error', error: "Impossible de créer le compte. Réessayez." });
+          set({
+            status: 'error',
+            error: 'Impossible de créer le compte. Réessayez.',
+          });
           return false;
         }
       },
@@ -85,8 +113,12 @@ export const useAuthStore = create<AuthStore>()(
       login: async ({ email, password }) => {
         set({ status: 'loading', error: null, fieldErrors: {} });
         await wait(AUTH_DELAY_MS);
-        const account = get().accounts.find(item => item.email === normalizeEmail(email));
-        const valid = account !== undefined && verifyPassword(password, account.salt, account.passwordHash);
+        const account = get().accounts.find(
+          item => item.email === normalizeEmail(email),
+        );
+        const valid =
+          account !== undefined &&
+          verifyPassword(password, account.salt, account.passwordHash);
         if (!account || !valid) {
           set({ status: 'error', error: INVALID_CREDENTIALS });
           return false;
@@ -95,7 +127,8 @@ export const useAuthStore = create<AuthStore>()(
         return true;
       },
 
-      logout: () => set({ session: null, status: 'idle', error: null, fieldErrors: {} }),
+      logout: () =>
+        set({ session: null, status: 'idle', error: null, fieldErrors: {} }),
 
       deleteCurrentAccount: () => {
         const userId = get().session?.userId ?? null;
@@ -118,23 +151,35 @@ export const useAuthStore = create<AuthStore>()(
       storage: zustandStorage,
       version: 1,
       // Seuls les comptes (hashés) et la session sont persistés, pas les états transitoires.
-      partialize: state => ({ accounts: state.accounts, session: state.session }),
+      partialize: state => ({
+        accounts: state.accounts,
+        session: state.session,
+      }),
     },
   ),
 );
 
 /* ---------- Sélecteurs ---------- */
 
-export const selectUserId = (state: AuthStore): string | null => state.session?.userId ?? null;
+export const selectUserId = (state: AuthStore): string | null =>
+  state.session?.userId ?? null;
 
 export const selectIsAuthenticated = (state: AuthStore): boolean =>
-  state.session !== null && state.accounts.some(account => account.id === state.session?.userId);
+  state.session !== null &&
+  state.accounts.some(account => account.id === state.session?.userId);
 
 export const selectCurrentUser = (state: AuthStore): PublicUser | null => {
-  const account = state.accounts.find(item => item.id === state.session?.userId);
+  const account = state.accounts.find(
+    item => item.id === state.session?.userId,
+  );
   if (!account) {
     return null;
   }
-  const { passwordHash: _hash, salt: _salt, ...publicUser } = account;
-  return publicUser;
+  // On n'expose jamais le hash ni le sel aux écrans.
+  return {
+    id: account.id,
+    name: account.name,
+    email: account.email,
+    createdAt: account.createdAt,
+  };
 };

@@ -1,10 +1,26 @@
-import { INVALID_CREDENTIALS, EMAIL_ALREADY_USED, selectIsAuthenticated, useAuthStore } from '@/store/useAuthStore';
+import {
+  INVALID_CREDENTIALS,
+  EMAIL_ALREADY_USED,
+  selectIsAuthenticated,
+  useAuthStore,
+} from '@/store/useAuthStore';
 
-const input = { name: 'Ahmed', email: 'Ahmed@Exemple.fr', password: 'motdepasse', confirmPassword: 'motdepasse' };
+const input = {
+  name: 'Ahmed',
+  email: 'Ahmed@Exemple.fr',
+  password: 'motdepasse',
+  confirmPassword: 'motdepasse',
+};
 
 describe('useAuthStore', () => {
   beforeEach(() => {
-    useAuthStore.setState({ accounts: [], session: null, status: 'idle', error: null, fieldErrors: {} });
+    useAuthStore.setState({
+      accounts: [],
+      session: null,
+      status: 'idle',
+      error: null,
+      fieldErrors: {},
+    });
   });
 
   it('inscrit un utilisateur sans stocker le mot de passe en clair', async () => {
@@ -26,11 +42,23 @@ describe('useAuthStore', () => {
   it('connecte avec les bons identifiants et renvoie un message générique sinon', async () => {
     await useAuthStore.getState().register(input);
     useAuthStore.getState().logout();
-    await expect(useAuthStore.getState().login({ email: input.email, password: 'mauvais-mdp' })).resolves.toBe(false);
+    await expect(
+      useAuthStore
+        .getState()
+        .login({ email: input.email, password: 'mauvais-mdp' }),
+    ).resolves.toBe(false);
     expect(useAuthStore.getState().error).toBe(INVALID_CREDENTIALS);
-    await expect(useAuthStore.getState().login({ email: 'inconnu@exemple.fr', password: 'motdepasse' })).resolves.toBe(false);
+    await expect(
+      useAuthStore
+        .getState()
+        .login({ email: 'inconnu@exemple.fr', password: 'motdepasse' }),
+    ).resolves.toBe(false);
     expect(useAuthStore.getState().error).toBe(INVALID_CREDENTIALS);
-    await expect(useAuthStore.getState().login({ email: input.email, password: input.password })).resolves.toBe(true);
+    await expect(
+      useAuthStore
+        .getState()
+        .login({ email: input.email, password: input.password }),
+    ).resolves.toBe(true);
     expect(useAuthStore.getState().status).toBe('success');
   });
 });

@@ -11,7 +11,13 @@ export interface IconButtonProps extends Omit<PressableProps, 'children'> {
 }
 
 /** Atome bouton icône (emoji), avec une zone tactile d'au moins 44 pt. */
-export function IconButton({ icon, size = 22, filled = false, style, ...rest }: IconButtonProps) {
+export function IconButton({
+  icon,
+  size = 22,
+  filled = false,
+  style,
+  ...rest
+}: IconButtonProps) {
   const { theme } = useTheme();
   return (
     <Pressable
@@ -26,12 +32,18 @@ export function IconButton({ icon, size = 22, filled = false, style, ...rest }: 
         },
         typeof style === 'function' ? style(state) : style,
       ]}
-      {...rest}>
+      {...rest}
+    >
       <AppText style={{ fontSize: size, lineHeight: size + 6 }}>{icon}</AppText>
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
-  button: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  button: {
+    minWidth: 44,
+    minHeight: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

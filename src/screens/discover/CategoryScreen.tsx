@@ -24,8 +24,15 @@ export function CategoryScreen({ navigation, route }: Props) {
     loadCategory(category);
   }, [category, loadCategory]);
 
-  const openRecipe = useCallback((recipe: Recipe) => navigation.navigate('RecipeDetail', { recipeId: recipe.id }), [navigation]);
-  const retry = useCallback(() => loadCategory(category), [category, loadCategory]);
+  const openRecipe = useCallback(
+    (recipe: Recipe) =>
+      navigation.navigate('RecipeDetail', { recipeId: recipe.id }),
+    [navigation],
+  );
+  const retry = useCallback(
+    () => loadCategory(category),
+    [category, loadCategory],
+  );
 
   return (
     <AppLayout padded={false}>

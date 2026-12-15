@@ -14,7 +14,12 @@ export function Badge({ label, color, icon }: BadgeProps) {
   const { theme } = useTheme();
   const tint = color ?? theme.colors.primary;
   return (
-    <View style={[styles.badge, { backgroundColor: `${tint}22`, borderRadius: theme.radius.pill }]}>
+    <View
+      style={[
+        styles.badge,
+        { backgroundColor: `${tint}22`, borderRadius: theme.radius.pill },
+      ]}
+    >
       <AppText variant="label" style={{ color: tint }}>
         {icon ? `${icon} ` : ''}
         {label}

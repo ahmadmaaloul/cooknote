@@ -27,7 +27,12 @@ describe('isRecipe', () => {
     expect(isRecipe(null)).toBe(false);
     expect(isRecipe([])).toBe(false);
     expect(isRecipe({ ...valid, ingredients: [] })).toBe(false);
-    expect(isRecipe({ ...valid, ingredients: [{ name: 'Eau', quantity: -1, unit: 'l' }] })).toBe(false);
+    expect(
+      isRecipe({
+        ...valid,
+        ingredients: [{ name: 'Eau', quantity: -1, unit: 'l' }],
+      }),
+    ).toBe(false);
   });
 
   it('valide tout le catalogue embarqué (≥ 20 recettes, 5 catégories)', () => {

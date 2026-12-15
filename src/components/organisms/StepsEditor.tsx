@@ -12,7 +12,13 @@ export interface StepsEditorProps {
 }
 
 /** Organisme : liste dynamique d'étapes (ajouter / supprimer une ligne). */
-export function StepsEditor({ steps, onChangeStep, onAdd, onRemove, error }: StepsEditorProps) {
+export function StepsEditor({
+  steps,
+  onChangeStep,
+  onAdd,
+  onRemove,
+  error,
+}: StepsEditorProps) {
   return (
     <View style={styles.container}>
       <AppText variant="subheading">Étapes</AppText>
@@ -34,10 +40,21 @@ export function StepsEditor({ steps, onChangeStep, onAdd, onRemove, error }: Ste
             multiline
             style={styles.input}
           />
-          <IconButton icon="🗑️" size={18} accessibilityLabel={`Supprimer l'étape ${index + 1}`} onPress={() => onRemove(step.key)} />
+          <IconButton
+            icon="🗑️"
+            size={18}
+            accessibilityLabel={`Supprimer l'étape ${index + 1}`}
+            onPress={() => onRemove(step.key)}
+          />
         </View>
       ))}
-      <Button title="Ajouter une étape" icon="➕" variant="ghost" compact onPress={onAdd} />
+      <Button
+        title="Ajouter une étape"
+        icon="➕"
+        variant="ghost"
+        compact
+        onPress={onAdd}
+      />
     </View>
   );
 }

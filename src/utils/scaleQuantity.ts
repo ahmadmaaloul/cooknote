@@ -5,7 +5,11 @@ import type { Ingredient } from '@/types';
  * Ex. 200 g pour 2 personnes → 300 g pour 3 personnes.
  * Le résultat est arrondi au centième ; les entrées invalides renvoient la quantité d'origine.
  */
-export function scaleQuantity(quantity: number, baseServings: number, targetServings: number): number {
+export function scaleQuantity(
+  quantity: number,
+  baseServings: number,
+  targetServings: number,
+): number {
   if (
     !Number.isFinite(quantity) ||
     !Number.isFinite(baseServings) ||

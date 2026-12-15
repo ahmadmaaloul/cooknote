@@ -11,15 +11,44 @@ export interface ServingsStepperProps {
 }
 
 /** Molécule sélecteur du nombre de personnes (1 à 8 par défaut). */
-export function ServingsStepper({ value, onChange, min = 1, max = 8 }: ServingsStepperProps) {
+export function ServingsStepper({
+  value,
+  onChange,
+  min = 1,
+  max = 8,
+}: ServingsStepperProps) {
   const { theme } = useTheme();
   return (
-    <View style={[styles.row, { backgroundColor: theme.colors.surfaceAlt, borderRadius: theme.radius.pill }]}>
-      <IconButton icon="➖" size={16} accessibilityLabel="Une personne de moins" disabled={value <= min} onPress={() => onChange(Math.max(min, value - 1))} />
-      <AppText variant="subheading" accessibilityLiveRegion="polite" style={styles.value}>
+    <View
+      style={[
+        styles.row,
+        {
+          backgroundColor: theme.colors.surfaceAlt,
+          borderRadius: theme.radius.pill,
+        },
+      ]}
+    >
+      <IconButton
+        icon="➖"
+        size={16}
+        accessibilityLabel="Une personne de moins"
+        disabled={value <= min}
+        onPress={() => onChange(Math.max(min, value - 1))}
+      />
+      <AppText
+        variant="subheading"
+        accessibilityLiveRegion="polite"
+        style={styles.value}
+      >
         {value} pers.
       </AppText>
-      <IconButton icon="➕" size={16} accessibilityLabel="Une personne de plus" disabled={value >= max} onPress={() => onChange(Math.min(max, value + 1))} />
+      <IconButton
+        icon="➕"
+        size={16}
+        accessibilityLabel="Une personne de plus"
+        disabled={value >= max}
+        onPress={() => onChange(Math.min(max, value + 1))}
+      />
     </View>
   );
 }

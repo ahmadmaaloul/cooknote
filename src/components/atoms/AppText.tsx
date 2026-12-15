@@ -2,7 +2,13 @@ import React from 'react';
 import { Text, type TextProps } from 'react-native';
 import { useTheme, type TypographyVariant } from '@/theme';
 
-type TextTone = 'default' | 'muted' | 'primary' | 'danger' | 'success' | 'inverse';
+type TextTone =
+  | 'default'
+  | 'muted'
+  | 'primary'
+  | 'danger'
+  | 'success'
+  | 'inverse';
 
 export interface AppTextProps extends TextProps {
   variant?: TypographyVariant;
@@ -11,7 +17,13 @@ export interface AppTextProps extends TextProps {
 }
 
 /** Atome texte : applique la typographie et la couleur du thème. */
-export function AppText({ variant = 'body', tone = 'default', center, style, ...rest }: AppTextProps) {
+export function AppText({
+  variant = 'body',
+  tone = 'default',
+  center,
+  style,
+  ...rest
+}: AppTextProps) {
   const { theme } = useTheme();
   const colorByTone: Record<TextTone, string> = {
     default: theme.colors.text,

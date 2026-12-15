@@ -17,15 +17,21 @@ export function useAccountActions() {
     }
     // Photos copiées par l'app pour ce compte (carnet + recettes perso).
     const photos = [
-      ...(useJournalStore.getState().byUser[userId] ?? []).map(entry => entry.photoUri),
-      ...(useRecipesStore.getState().customRecipes[userId] ?? []).map(recipe => recipe.image),
+      ...(useJournalStore.getState().byUser[userId] ?? []).map(
+        entry => entry.photoUri,
+      ),
+      ...(useRecipesStore.getState().customRecipes[userId] ?? []).map(
+        recipe => recipe.image,
+      ),
     ];
     useFavoritesStore.getState().clearUserData(userId);
     useShoppingStore.getState().clearUserData(userId);
     useJournalStore.getState().clearUserData(userId);
     useRecipesStore.getState().clearUserData(userId);
     useAuthStore.getState().deleteCurrentAccount();
-    await Promise.all(photos.map(uri => deletePhoto(uri).catch(() => undefined)));
+    await Promise.all(
+      photos.map(uri => deletePhoto(uri).catch(() => undefined)),
+    );
   }, []);
 
   return { logout, deleteAccount };

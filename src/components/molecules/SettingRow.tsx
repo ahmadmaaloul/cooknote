@@ -11,7 +11,12 @@ export interface SettingRowProps {
 }
 
 /** Molécule réglage on/off avec libellé et description. */
-export function SettingRow({ label, description, value, onValueChange }: SettingRowProps) {
+export function SettingRow({
+  label,
+  description,
+  value,
+  onValueChange,
+}: SettingRowProps) {
   const { theme } = useTheme();
   return (
     <View style={[styles.row, { borderBottomColor: theme.colors.border }]}>
@@ -35,6 +40,12 @@ export function SettingRow({ label, description, value, onValueChange }: Setting
 }
 
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, borderBottomWidth: StyleSheet.hairlineWidth, gap: 12 },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: 14,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    gap: 12,
+  },
   texts: { flex: 1 },
 });

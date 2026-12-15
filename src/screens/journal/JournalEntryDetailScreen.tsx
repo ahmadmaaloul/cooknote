@@ -15,24 +15,30 @@ type Props = JournalScreenProps<'JournalEntryDetail'>;
 export function JournalEntryDetailScreen({ navigation, route }: Props) {
   const { theme } = useTheme();
   const userId = useUserId();
-  const entry = useJournalStore(selectJournalEntry(userId, route.params.entryId));
+  const entry = useJournalStore(
+    selectJournalEntry(userId, route.params.entryId),
+  );
   const deleteEntry = useJournalStore(state => state.deleteEntry);
 
   const confirmDelete = useCallback(() => {
-    Alert.alert('Supprimer cette entrée ?', 'La photo et la note seront supprimées du carnet.', [
-      { text: 'Annuler', style: 'cancel' },
-      {
-        text: 'Supprimer',
-        style: 'destructive',
-        onPress: () => {
-          if (userId && entry) {
-            navigation.goBack();
-            deleteEntry(userId, entry.id);
-            deletePhoto(entry.photoUri);
-          }
+    Alert.alert(
+      'Supprimer cette entrée ?',
+      'La photo et la note seront supprimées du carnet.',
+      [
+        { text: 'Annuler', style: 'cancel' },
+        {
+          text: 'Supprimer',
+          style: 'destructive',
+          onPress: () => {
+            if (userId && entry) {
+              navigation.goBack();
+              deleteEntry(userId, entry.id);
+              deletePhoto(entry.photoUri);
+            }
+          },
         },
-      },
-    ]);
+      ],
+    );
   }, [deleteEntry, entry, navigation, userId]);
 
   if (!entry) {
@@ -45,7 +51,12 @@ export function JournalEntryDetailScreen({ navigation, route }: Props) {
 
   return (
     <AppLayout scroll padded={false}>
-      <Image source={{ uri: entry.photoUri }} style={styles.photo} resizeMode="cover" accessibilityLabel={`Photo de ${entry.recipeTitle}`} />
+      <Image
+        source={{ uri: entry.photoUri }}
+        style={styles.photo}
+        resizeMode="cover"
+        accessibilityLabel={`Photo de ${entry.recipeTitle}`}
+      />
       <View style={{ padding: theme.spacing.lg, gap: theme.spacing.sm }}>
         <AppText variant="title">{entry.recipeTitle}</AppText>
         <AppText tone="muted">📅 {formatLongDate(entry.date)}</AppText>
@@ -53,15 +64,27 @@ export function JournalEntryDetailScreen({ navigation, route }: Props) {
         <AppText variant="subheading" style={styles.commentTitle}>
           Remarques
         </AppText>
-        <AppText tone={entry.comment ? 'default' : 'muted'}>{entry.comment || 'Aucun commentaire.'}</AppText>
+        <AppText tone={entry.comment ? 'default' : 'muted'}>
+          {entry.comment || 'Aucun commentaire.'}
+        </AppText>
         <Button
           title="Voir la recette"
           icon="📖"
           variant="secondary"
-          onPress={() => navigation.navigate('DiscoverTab', { screen: 'RecipeDetail', params: { recipeId: entry.recipeId } })}
+          onPress={() =>
+            navigation.navigate('DiscoverTab', {
+              screen: 'RecipeDetail',
+              params: { recipeId: entry.recipeId },
+            })
+          }
           style={styles.button}
         />
-        <Button title="Supprimer l'entrée" icon="🗑️" variant="ghost" onPress={confirmDelete} />
+        <Button
+          title="Supprimer l'entrée"
+          icon="🗑️"
+          variant="ghost"
+          onPress={confirmDelete}
+        />
       </View>
     </AppLayout>
   );

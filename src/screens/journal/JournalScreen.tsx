@@ -16,7 +16,11 @@ export function JournalScreen({ navigation }: Props) {
   const entries = useJournalEntries();
   const { averageRating, cookedCount } = useJournalStats();
 
-  const openEntry = useCallback((entry: JournalEntry) => navigation.navigate('JournalEntryDetail', { entryId: entry.id }), [navigation]);
+  const openEntry = useCallback(
+    (entry: JournalEntry) =>
+      navigation.navigate('JournalEntryDetail', { entryId: entry.id }),
+    [navigation],
+  );
 
   const renderItem = useCallback(
     ({ item }: { item: JournalEntry }) => (
@@ -26,8 +30,14 @@ export function JournalScreen({ navigation }: Props) {
         onPress={() => openEntry(item)}
         style={({ pressed }) => [
           styles.card,
-          { backgroundColor: theme.colors.surface, borderColor: theme.colors.border, borderRadius: theme.radius.lg, opacity: pressed ? 0.8 : 1 },
-        ]}>
+          {
+            backgroundColor: theme.colors.surface,
+            borderColor: theme.colors.border,
+            borderRadius: theme.radius.lg,
+            opacity: pressed ? 0.8 : 1,
+          },
+        ]}
+      >
         <Image source={{ uri: item.photoUri }} style={styles.photo} />
         <View style={styles.cardBody}>
           <AppText variant="subheading" numberOfLines={1}>
@@ -49,7 +59,16 @@ export function JournalScreen({ navigation }: Props) {
   );
 
   return (
-    <AppLayout padded={false} footer={<Button title="Nouvelle entrée" icon="📸" onPress={() => navigation.navigate('JournalNewEntry', {})} />}>
+    <AppLayout
+      padded={false}
+      footer={
+        <Button
+          title="Nouvelle entrée"
+          icon="📸"
+          onPress={() => navigation.navigate('JournalNewEntry', {})}
+        />
+      }
+    >
       <FlatList
         data={entries}
         keyExtractor={item => item.id}
@@ -57,7 +76,15 @@ export function JournalScreen({ navigation }: Props) {
         contentContainerStyle={[styles.content, { padding: theme.spacing.lg }]}
         ListHeaderComponent={
           entries.length > 0 ? (
-            <View style={[styles.stats, { backgroundColor: theme.colors.primaryMuted, borderRadius: theme.radius.md }]}>
+            <View
+              style={[
+                styles.stats,
+                {
+                  backgroundColor: theme.colors.primaryMuted,
+                  borderRadius: theme.radius.md,
+                },
+              ]}
+            >
               <AppText variant="subheading" tone="primary">
                 {cookedCount} plat(s) réalisé(s)
               </AppText>
@@ -68,7 +95,12 @@ export function JournalScreen({ navigation }: Props) {
           ) : null
         }
         ListEmptyComponent={
-          <StateView type="empty" icon="📓" title="Votre carnet est vide" message="Photographiez un plat réalisé, notez-le et ajoutez vos remarques." />
+          <StateView
+            type="empty"
+            icon="📓"
+            title="Votre carnet est vide"
+            message="Photographiez un plat réalisé, notez-le et ajoutez vos remarques."
+          />
         }
       />
     </AppLayout>
@@ -77,8 +109,20 @@ export function JournalScreen({ navigation }: Props) {
 
 const styles = StyleSheet.create({
   content: { flexGrow: 1 },
-  stats: { flexDirection: 'row', justifyContent: 'space-between', padding: 12, marginBottom: 14, flexWrap: 'wrap', gap: 6 },
-  card: { flexDirection: 'row', borderWidth: 1, overflow: 'hidden', marginBottom: 12 },
+  stats: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    padding: 12,
+    marginBottom: 14,
+    flexWrap: 'wrap',
+    gap: 6,
+  },
+  card: {
+    flexDirection: 'row',
+    borderWidth: 1,
+    overflow: 'hidden',
+    marginBottom: 12,
+  },
   photo: { width: 100, height: 110, backgroundColor: '#0002' },
   cardBody: { flex: 1, padding: 10, gap: 3 },
 });

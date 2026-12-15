@@ -50,7 +50,11 @@ export function JournalNewEntryScreen({ navigation, route }: Props) {
       .catch((error: unknown) => {
         if (!cancelled) {
           setRecipeStatus('error');
-          setRecipeError(isRecipeNotFoundError(error) ? `Recette inconnue : « ${scannedRecipeId} ».` : getErrorMessage(error));
+          setRecipeError(
+            isRecipeNotFoundError(error)
+              ? `Recette inconnue : « ${scannedRecipeId} ».`
+              : getErrorMessage(error),
+          );
         }
       });
     // Nettoyage : on ignore la réponse si l'écran change de recette ou se démonte.
@@ -71,19 +75,43 @@ export function JournalNewEntryScreen({ navigation, route }: Props) {
   const save = useCallback(() => {
     setSubmitted(true);
     if (!userId || !recipe || !photoUri || rating === null) {
-      Alert.alert('Entrée incomplète', 'Choisissez une recette, une photo et une note.');
+      Alert.alert(
+        'Entrée incomplète',
+        'Choisissez une recette, une photo et une note.',
+      );
       return;
     }
-    const entry = addEntry(userId, { recipeId: recipe.id, recipeTitle: recipe.title, photoUri, date, rating, comment: comment.trim() });
+    const entry = addEntry(userId, {
+      recipeId: recipe.id,
+      recipeTitle: recipe.title,
+      photoUri,
+      date,
+      rating,
+      comment: comment.trim(),
+    });
     navigation.replace('JournalEntryDetail', { entryId: entry.id });
   }, [addEntry, comment, date, navigation, photoUri, rating, recipe, userId]);
 
   return (
-    <AppLayout scroll footer={<Button title="Enregistrer dans le carnet" icon="💾" onPress={save} />}>
+    <AppLayout
+      scroll
+      footer={
+        <Button title="Enregistrer dans le carnet" icon="💾" onPress={save} />
+      }
+    >
       <AppText variant="label" style={styles.label}>
         Recette réalisée
       </AppText>
-      <View style={[styles.recipeBox, { borderColor: submitted && !recipe ? theme.colors.danger : theme.colors.border, borderRadius: theme.radius.md }]}>
+      <View
+        style={[
+          styles.recipeBox,
+          {
+            borderColor:
+              submitted && !recipe ? theme.colors.danger : theme.colors.border,
+            borderRadius: theme.radius.md,
+          },
+        ]}
+      >
         {recipeStatus === 'loading' ? (
           <AppText tone="muted">Recherche de la recette scannée…</AppText>
         ) : recipe ? (
@@ -92,27 +120,69 @@ export function JournalNewEntryScreen({ navigation, route }: Props) {
           <AppText tone="muted">Aucune recette choisie</AppText>
         )}
         {recipeError ? (
-          <AppText tone="danger" style={styles.error} accessibilityLiveRegion="assertive">
+          <AppText
+            tone="danger"
+            style={styles.error}
+            accessibilityLiveRegion="assertive"
+          >
             ⚠️ {recipeError}
           </AppText>
         ) : null}
       </View>
       <View style={styles.row}>
-        <Button title="Dans la liste" icon="📋" variant="secondary" compact onPress={() => setPickerVisible(true)} style={styles.flex} />
-        <Button title="Scanner un QR" icon="🔳" variant="secondary" compact onPress={() => navigation.navigate('ScanQr')} style={styles.flex} />
+        <Button
+          title="Dans la liste"
+          icon="📋"
+          variant="secondary"
+          compact
+          onPress={() => setPickerVisible(true)}
+          style={styles.flex}
+        />
+        <Button
+          title="Scanner un QR"
+          icon="🔳"
+          variant="secondary"
+          compact
+          onPress={() => navigation.navigate('ScanQr')}
+          style={styles.flex}
+        />
       </View>
 
-      <PhotoPicker value={photoUri} onChange={setPhotoUri} label="Photo du plat" error={submitted && !photoUri ? 'Ajoutez une photo.' : undefined} />
+      <PhotoPicker
+        value={photoUri}
+        onChange={setPhotoUri}
+        label="Photo du plat"
+        error={submitted && !photoUri ? 'Ajoutez une photo.' : undefined}
+      />
 
       <AppText variant="label" style={styles.label}>
         Date
       </AppText>
-      <View style={[styles.dateRow, { backgroundColor: theme.colors.surfaceAlt, borderRadius: theme.radius.md }]}>
-        <IconButton icon="◀" size={18} accessibilityLabel="Jour précédent" onPress={() => setDate(current => shiftIsoDate(current, -1))} />
+      <View
+        style={[
+          styles.dateRow,
+          {
+            backgroundColor: theme.colors.surfaceAlt,
+            borderRadius: theme.radius.md,
+          },
+        ]}
+      >
+        <IconButton
+          icon="◀"
+          size={18}
+          accessibilityLabel="Jour précédent"
+          onPress={() => setDate(current => shiftIsoDate(current, -1))}
+        />
         <AppText variant="subheading" style={styles.flexCenter}>
           {formatLongDate(date)}
         </AppText>
-        <IconButton icon="▶" size={18} accessibilityLabel="Jour suivant" disabled={isFuture || date === todayIso()} onPress={() => setDate(current => shiftIsoDate(current, 1))} />
+        <IconButton
+          icon="▶"
+          size={18}
+          accessibilityLabel="Jour suivant"
+          disabled={isFuture || date === todayIso()}
+          onPress={() => setDate(current => shiftIsoDate(current, 1))}
+        />
       </View>
 
       <AppText variant="label" style={styles.label}>
@@ -126,10 +196,21 @@ export function JournalNewEntryScreen({ navigation, route }: Props) {
       ) : null}
 
       <View style={styles.comment}>
-        <FormField label="Commentaire" value={comment} onChangeText={setComment} multiline placeholder="Trop salé ? Parfait ? À refaire avec…" maxLength={500} />
+        <FormField
+          label="Commentaire"
+          value={comment}
+          onChangeText={setComment}
+          multiline
+          placeholder="Trop salé ? Parfait ? À refaire avec…"
+          maxLength={500}
+        />
       </View>
 
-      <RecipePickerModal visible={pickerVisible} onClose={() => setPickerVisible(false)} onSelect={selectRecipe} />
+      <RecipePickerModal
+        visible={pickerVisible}
+        onClose={() => setPickerVisible(false)}
+        onSelect={selectRecipe}
+      />
     </AppLayout>
   );
 }

@@ -2,7 +2,11 @@ import rawCatalog from '../../assets/data/recipes.json';
 import type { Category, Recipe, RecipeSearchFilters } from '@/types';
 import { isRecipe } from '@/utils/guards';
 import { normalizeText } from '@/utils/text';
-import { InvalidCatalogError, RecipeNotFoundError, SimulatedNetworkError } from './errors';
+import {
+  InvalidCatalogError,
+  RecipeNotFoundError,
+  SimulatedNetworkError,
+} from './errors';
 
 /**
  * Seul point d'accès au catalogue JSON.
@@ -20,9 +24,11 @@ let simulateErrors = false;
 let requestCounter = 0;
 let catalogCache: readonly Recipe[] | null = null;
 
-const wait = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));
+const wait = (ms: number) =>
+  new Promise<void>(resolve => setTimeout(resolve, ms));
 
-const randomDelay = () => MIN_DELAY_MS + Math.floor(Math.random() * (MAX_DELAY_MS - MIN_DELAY_MS));
+const randomDelay = () =>
+  MIN_DELAY_MS + Math.floor(Math.random() * (MAX_DELAY_MS - MIN_DELAY_MS));
 
 /** Valide le JSON importé avec la garde de type `isRecipe`. */
 function loadCatalog(): readonly Recipe[] {
@@ -68,7 +74,10 @@ const matchesText = (recipe: Recipe, query: string): boolean => {
   return inTitle || inIngredients;
 };
 
-export const matchesFilters = (recipe: Recipe, filters: RecipeSearchFilters = {}): boolean => {
+export const matchesFilters = (
+  recipe: Recipe,
+  filters: RecipeSearchFilters = {},
+): boolean => {
   const { difficulty, maxDurationMin } = filters;
   if (difficulty && recipe.difficulty !== difficulty) {
     return false;
@@ -108,7 +117,10 @@ export const recipeRepository = {
     const query = normalizeText(text);
     return request(() =>
       loadCatalog()
-        .filter(recipe => matchesText(recipe, query) && matchesFilters(recipe, filters))
+        .filter(
+          recipe =>
+            matchesText(recipe, query) && matchesFilters(recipe, filters),
+        )
         .map(clone)
         .sort((a, b) => a.durationMin - b.durationMin),
     );
@@ -118,7 +130,10 @@ export const recipeRepository = {
   getRandom(excludeId?: string): Promise<Recipe> {
     return request(() => {
       const catalog = loadCatalog();
-      const pool = catalog.length > 1 ? catalog.filter(recipe => recipe.id !== excludeId) : catalog;
+      const pool =
+        catalog.length > 1
+          ? catalog.filter(recipe => recipe.id !== excludeId)
+          : catalog;
       const picked = pool[Math.floor(Math.random() * pool.length)];
       if (!picked) {
         throw new RecipeNotFoundError('random');
