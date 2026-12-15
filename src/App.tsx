@@ -1,4 +1,5 @@
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
+import BootSplash from 'react-native-bootsplash';
 import { NavigationContainer } from '@react-navigation/native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useStoresHydrated } from '@/hooks/useStoresHydrated';
@@ -11,7 +12,14 @@ function AppContent() {
   const hydrated = useStoresHydrated();
   const navigationTheme = useMemo(() => toNavigationTheme(theme), [theme]);
 
-  // Tant que les stores ne sont pas réhydratés depuis MMKV, on n'affiche rien :
+  // Le bootsplash natif reste affiché tant que les stores ne sont pas réhydratés depuis MMKV.
+  useEffect(() => {
+    if (hydrated) {
+      BootSplash.hide({ fade: true });
+    }
+  }, [hydrated]);
+
+  // Pendant la réhydratation (bootsplash visible), on n'affiche rien :
   // on ne veut pas montrer l'écran de connexion à un utilisateur déjà connecté.
   if (!hydrated) {
     return null;
