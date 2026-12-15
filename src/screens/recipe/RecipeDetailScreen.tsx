@@ -132,6 +132,13 @@ function RecipeDetailContent({ recipe }: { recipe: Recipe }) {
             accessibilityLabel={isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
             style={styles.flex}
           />
+          <Button
+            title="QR"
+            icon="🔳"
+            variant="ghost"
+            onPress={() => navigation.navigate('ShareRecipe', { recipeId: recipe.id })}
+            accessibilityLabel="Partager la recette par QR code"
+          />
         </View>
         <Button title="Ajouter à ma liste de courses" icon="🛒" onPress={addToShoppingList} style={styles.shoppingButton} />
         {isOwnRecipe ? (

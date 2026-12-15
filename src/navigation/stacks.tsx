@@ -3,7 +3,6 @@ import { createNativeStackNavigator, type NativeStackNavigationOptions } from '@
 import { CategoryScreen, DiscoverScreen } from '@/screens/discover';
 import { JournalEntryDetailScreen, JournalNewEntryScreen, JournalScreen } from '@/screens/journal';
 import { MyRecipesScreen, RecipeFormScreen } from '@/screens/myRecipes';
-import { PlaceholderScreen } from '@/screens/PlaceholderScreen';
 import { RecipeDetailScreen } from '@/screens/recipe';
 import { ShoppingListScreen } from '@/screens/shopping';
 import { HeaderProfileButton } from './HeaderProfileButton';
