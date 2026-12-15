@@ -14,7 +14,12 @@ type Props = NativeStackScreenProps<AuthStackParamList, 'Login'>;
 export function LoginScreen({ navigation }: Props) {
   const { theme } = useTheme();
   const { status, error, login, resetStatus } = useAuthStore(
-    useShallow(state => ({ status: state.status, error: state.error, login: state.login, resetStatus: state.resetStatus })),
+    useShallow(state => ({
+      status: state.status,
+      error: state.error,
+      login: state.login,
+      resetStatus: state.resetStatus,
+    })),
   );
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -69,12 +74,26 @@ export function LoginScreen({ navigation }: Props) {
         placeholder="••••••••"
       />
       {status === 'error' && error ? (
-        <AppText tone="danger" style={styles.error} accessibilityLiveRegion="assertive">
+        <AppText
+          tone="danger"
+          style={styles.error}
+          accessibilityLiveRegion="assertive"
+        >
           {error}
         </AppText>
       ) : null}
-      <Button title="Se connecter" onPress={handleSubmit} loading={status === 'loading'} disabled={!canSubmit} />
-      <Button title="Créer un compte" variant="ghost" onPress={goToRegister} style={{ marginTop: theme.spacing.md }} />
+      <Button
+        title="Se connecter"
+        onPress={handleSubmit}
+        loading={status === 'loading'}
+        disabled={!canSubmit}
+      />
+      <Button
+        title="Créer un compte"
+        variant="ghost"
+        onPress={goToRegister}
+        style={{ marginTop: theme.spacing.md }}
+      />
     </AppLayout>
   );
 }

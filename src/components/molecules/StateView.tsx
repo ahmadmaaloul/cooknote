@@ -5,7 +5,14 @@ import { useTheme } from '@/theme';
 
 export type StateViewProps =
   | { type: 'loading'; message?: string }
-  | { type: 'empty'; title: string; message?: string; icon?: string; actionLabel?: string; onAction?: () => void }
+  | {
+      type: 'empty';
+      title: string;
+      message?: string;
+      icon?: string;
+      actionLabel?: string;
+      onAction?: () => void;
+    }
   | { type: 'error'; message: string; onRetry: () => void };
 
 /** Molécule des états obligatoires : chargement, liste vide, erreur + Réessayer. */
@@ -34,7 +41,13 @@ export function StateView(props: StateViewProps) {
             </AppText>
           ) : null}
           {props.actionLabel && props.onAction ? (
-            <Button title={props.actionLabel} variant="secondary" compact onPress={props.onAction} style={styles.action} />
+            <Button
+              title={props.actionLabel}
+              variant="secondary"
+              compact
+              onPress={props.onAction}
+              style={styles.action}
+            />
           ) : null}
         </View>
       );
@@ -48,14 +61,24 @@ export function StateView(props: StateViewProps) {
           <AppText tone="muted" center style={styles.message}>
             {props.message}
           </AppText>
-          <Button title="Réessayer" icon="🔄" onPress={props.onRetry} style={styles.action} />
+          <Button
+            title="Réessayer"
+            icon="🔄"
+            onPress={props.onRetry}
+            style={styles.action}
+          />
         </View>
       );
   }
 }
 
 const styles = StyleSheet.create({
-  container: { alignItems: 'center', justifyContent: 'center', paddingVertical: 40, paddingHorizontal: 24 },
+  container: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 40,
+    paddingHorizontal: 24,
+  },
   icon: { fontSize: 40, lineHeight: 50, marginBottom: 8 },
   message: { marginTop: 6 },
   action: { marginTop: 16, alignSelf: 'center' },

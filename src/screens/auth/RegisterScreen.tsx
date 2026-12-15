@@ -14,12 +14,22 @@ import { validateRegister } from '@/utils/validators';
 type Props = NativeStackScreenProps<AuthStackParamList, 'Register'>;
 type Field = keyof RegisterInput;
 
-const EMPTY_FORM: RegisterInput = { name: '', email: '', password: '', confirmPassword: '' };
+const EMPTY_FORM: RegisterInput = {
+  name: '',
+  email: '',
+  password: '',
+  confirmPassword: '',
+};
 
 export function RegisterScreen({ navigation }: Props) {
   const { theme } = useTheme();
   const { status, storeErrors, register, resetStatus } = useAuthStore(
-    useShallow(state => ({ status: state.status, storeErrors: state.fieldErrors, register: state.register, resetStatus: state.resetStatus })),
+    useShallow(state => ({
+      status: state.status,
+      storeErrors: state.fieldErrors,
+      register: state.register,
+      resetStatus: state.resetStatus,
+    })),
   );
   const [form, setForm] = useState<RegisterInput>(EMPTY_FORM);
   const [touched, setTouched] = useState<Partial<Record<Field, boolean>>>({});
@@ -30,16 +40,26 @@ export function RegisterScreen({ navigation }: Props) {
   // Validation champ par champ, recalculée à chaque saisie.
   const localErrors = useMemo(() => validateRegister(form), [form]);
 
-  const errorFor = (field: Field): string | undefined => (touched[field] ? localErrors[field] : undefined) ?? storeErrors[field];
+  const errorFor = (field: Field): string | undefined =>
+    (touched[field] ? localErrors[field] : undefined) ?? storeErrors[field];
 
-  const update = useCallback((field: Field) => (value: string) => {
-    setForm(current => ({ ...current, [field]: value }));
-  }, []);
+  const update = useCallback(
+    (field: Field) => (value: string) => {
+      setForm(current => ({ ...current, [field]: value }));
+    },
+    [],
+  );
 
-  const markTouched = (field: Field) => () => setTouched(current => ({ ...current, [field]: true }));
+  const markTouched = (field: Field) => () =>
+    setTouched(current => ({ ...current, [field]: true }));
 
   const handleSubmit = useCallback(() => {
-    setTouched({ name: true, email: true, password: true, confirmPassword: true });
+    setTouched({
+      name: true,
+      email: true,
+      password: true,
+      confirmPassword: true,
+    });
     register(form);
   }, [form, register]);
 
@@ -49,9 +69,14 @@ export function RegisterScreen({ navigation }: Props) {
   }, [navigation, resetStatus]);
 
   return (
-    <AppLayout scroll edges={['top', 'left', 'right', 'bottom']} header={{ title: 'Inscription', onBack: goBack }}>
+    <AppLayout
+      scroll
+      edges={['top', 'left', 'right', 'bottom']}
+      header={{ title: 'Inscription', onBack: goBack }}
+    >
       <AppText tone="muted" style={{ marginBottom: theme.spacing.lg }}>
-        Votre compte reste sur ce téléphone : aucune donnée n'est envoyée sur Internet.
+        Votre compte reste sur ce téléphone : aucune donnée n'est envoyée sur
+        Internet.
       </AppText>
       <FormField
         label="Nom"
@@ -96,7 +121,12 @@ export function RegisterScreen({ navigation }: Props) {
         returnKeyType="go"
         onSubmitEditing={handleSubmit}
       />
-      <Button title="Créer mon compte" onPress={handleSubmit} loading={status === 'loading'} style={styles.submit} />
+      <Button
+        title="Créer mon compte"
+        onPress={handleSubmit}
+        loading={status === 'loading'}
+        style={styles.submit}
+      />
     </AppLayout>
   );
 }

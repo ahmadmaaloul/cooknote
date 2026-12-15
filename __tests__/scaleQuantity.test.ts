@@ -1,4 +1,8 @@
-import { formatQuantity, scaleIngredients, scaleQuantity } from '@/utils/scaleQuantity';
+import {
+  formatQuantity,
+  scaleIngredients,
+  scaleQuantity,
+} from '@/utils/scaleQuantity';
 
 describe('scaleQuantity', () => {
   it('multiplie proportionnellement au nombre de personnes', () => {

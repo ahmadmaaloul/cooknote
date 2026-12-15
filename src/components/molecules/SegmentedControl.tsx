@@ -15,10 +15,23 @@ export interface SegmentedControlProps<T extends string> {
 }
 
 /** Molécule segments (ex. Favoris / Créées par moi). Générique et typée. */
-export function SegmentedControl<T extends string>({ segments, value, onChange }: SegmentedControlProps<T>) {
+export function SegmentedControl<T extends string>({
+  segments,
+  value,
+  onChange,
+}: SegmentedControlProps<T>) {
   const { theme } = useTheme();
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.surfaceAlt, borderRadius: theme.radius.md }]} accessibilityRole="tablist">
+    <View
+      style={[
+        styles.container,
+        {
+          backgroundColor: theme.colors.surfaceAlt,
+          borderRadius: theme.radius.md,
+        },
+      ]}
+      accessibilityRole="tablist"
+    >
       {segments.map(segment => {
         const selected = segment.value === value;
         return (
@@ -27,7 +40,16 @@ export function SegmentedControl<T extends string>({ segments, value, onChange }
             accessibilityRole="tab"
             accessibilityState={{ selected }}
             onPress={() => onChange(segment.value)}
-            style={[styles.segment, { borderRadius: theme.radius.sm, backgroundColor: selected ? theme.colors.surface : 'transparent' }]}>
+            style={[
+              styles.segment,
+              {
+                borderRadius: theme.radius.sm,
+                backgroundColor: selected
+                  ? theme.colors.surface
+                  : 'transparent',
+              },
+            ]}
+          >
             <AppText variant="label" tone={selected ? 'primary' : 'muted'}>
               {segment.label}
             </AppText>

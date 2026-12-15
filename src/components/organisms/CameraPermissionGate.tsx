@@ -10,9 +10,13 @@ export interface CameraPermissionGateProps {
 }
 
 /** Organisme : demande la permission caméra et gère le refus (message + lien vers les réglages). */
-export function CameraPermissionGate({ children, onCancel }: CameraPermissionGateProps) {
+export function CameraPermissionGate({
+  children,
+  onCancel,
+}: CameraPermissionGateProps) {
   const { theme } = useTheme();
-  const { status, isGranted, isDenied, request, openSettings } = useCameraAccess();
+  const { status, isGranted, isDenied, request, openSettings } =
+    useCameraAccess();
 
   useEffect(() => {
     if (status === 'not-determined') {
@@ -25,7 +29,9 @@ export function CameraPermissionGate({ children, onCancel }: CameraPermissionGat
   }
 
   return (
-    <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
+    <View
+      style={[styles.container, { backgroundColor: theme.colors.background }]}
+    >
       <AppText style={styles.icon}>📷</AppText>
       <AppText variant="heading" center>
         {isDenied ? 'Accès à la caméra refusé' : 'Autorisation nécessaire'}
@@ -40,13 +46,25 @@ export function CameraPermissionGate({ children, onCancel }: CameraPermissionGat
       ) : (
         <Button title="Autoriser la caméra" onPress={request} />
       )}
-      {onCancel ? <Button title="Annuler" variant="ghost" onPress={onCancel} style={styles.cancel} /> : null}
+      {onCancel ? (
+        <Button
+          title="Annuler"
+          variant="ghost"
+          onPress={onCancel}
+          style={styles.cancel}
+        />
+      ) : null}
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
+  container: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+  },
   icon: { fontSize: 48, lineHeight: 58, marginBottom: 8 },
   message: { marginVertical: 16 },
   cancel: { marginTop: 10 },

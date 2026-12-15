@@ -1,5 +1,10 @@
 import catalog from '../assets/data/recipes.json';
-import { selectPurchasedCount, selectShoppingItems, selectTotalCount, useShoppingStore } from '@/store/useShoppingStore';
+import {
+  selectPurchasedCount,
+  selectShoppingItems,
+  selectTotalCount,
+  useShoppingStore,
+} from '@/store/useShoppingStore';
 import type { Recipe } from '@/types';
 import { isRecipeArray } from '@/utils/guards';
 import { groupByRecipe, mergeIdenticalItems } from '@/utils/shopping';
@@ -55,14 +60,21 @@ describe('useShoppingStore', () => {
 
   it('sépare les données de deux utilisateurs', () => {
     useShoppingStore.getState().addFromRecipe(USER, pates, 2);
-    expect(selectShoppingItems(OTHER)(useShoppingStore.getState())).toHaveLength(0);
+    expect(
+      selectShoppingItems(OTHER)(useShoppingStore.getState()),
+    ).toHaveLength(0);
   });
 
   it('regroupe par recette et fusionne les ingrédients communs (bonus)', () => {
     useShoppingStore.getState().addFromRecipe(USER, pates, 2);
     useShoppingStore.getState().addFromRecipe(USER, chili, 4);
-    expect(groupByRecipe(items()).map(section => section.title)).toEqual([pates.title, chili.title]);
-    const oignon = mergeIdenticalItems(items()).find(item => item.name === 'Oignon');
+    expect(groupByRecipe(items()).map(section => section.title)).toEqual([
+      pates.title,
+      chili.title,
+    ]);
+    const oignon = mergeIdenticalItems(items()).find(
+      item => item.name === 'Oignon',
+    );
     expect(oignon?.quantity).toBe(2);
     expect(oignon?.recipeTitles).toHaveLength(2);
   });

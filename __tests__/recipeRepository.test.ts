@@ -1,4 +1,8 @@
-import { recipeRepository, RecipeNotFoundError, SimulatedNetworkError } from '@/repositories';
+import {
+  recipeRepository,
+  RecipeNotFoundError,
+  SimulatedNetworkError,
+} from '@/repositories';
 
 jest.setTimeout(15000);
 
@@ -11,7 +15,9 @@ describe('recipeRepository', () => {
   });
 
   it('lève RecipeNotFoundError pour un identifiant inconnu', async () => {
-    await expect(recipeRepository.getById('r-inconnue')).rejects.toBeInstanceOf(RecipeNotFoundError);
+    await expect(recipeRepository.getById('r-inconnue')).rejects.toBeInstanceOf(
+      RecipeNotFoundError,
+    );
   });
 
   it('cherche dans les titres et les ingrédients, avec filtres', async () => {
@@ -30,6 +36,8 @@ describe('recipeRepository', () => {
     ]);
     const failures = results.filter(result => result.status === 'rejected');
     expect(failures).toHaveLength(1);
-    expect((failures[0] as PromiseRejectedResult).reason).toBeInstanceOf(SimulatedNetworkError);
+    expect((failures[0] as PromiseRejectedResult).reason).toBeInstanceOf(
+      SimulatedNetworkError,
+    );
   });
 });

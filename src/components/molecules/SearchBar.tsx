@@ -10,7 +10,11 @@ export interface SearchBarProps {
 }
 
 /** Molécule barre de recherche (champ + loupe + bouton effacer). */
-export function SearchBar({ value, onChangeText, placeholder = 'Rechercher une recette, un ingrédient…' }: SearchBarProps) {
+export function SearchBar({
+  value,
+  onChangeText,
+  placeholder = 'Rechercher une recette, un ingrédient…',
+}: SearchBarProps) {
   const { theme } = useTheme();
   return (
     <View style={styles.row}>
@@ -25,7 +29,13 @@ export function SearchBar({ value, onChangeText, placeholder = 'Rechercher une r
         style={styles.input}
       />
       {value.length > 0 ? (
-        <IconButton icon="✕" size={16} accessibilityLabel="Effacer la recherche" onPress={() => onChangeText('')} style={styles.clear} />
+        <IconButton
+          icon="✕"
+          size={16}
+          accessibilityLabel="Effacer la recherche"
+          onPress={() => onChangeText('')}
+          style={styles.clear}
+        />
       ) : null}
     </View>
   );

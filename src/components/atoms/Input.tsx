@@ -7,7 +7,10 @@ export interface InputProps extends TextInputProps {
 }
 
 /** Atome champ de saisie contrôlé, stylé selon le thème. */
-export const Input = forwardRef<TextInput, InputProps>(function Input({ hasError, style, multiline, ...rest }, ref) {
+export const Input = forwardRef<TextInput, InputProps>(function Input(
+  { hasError, style, multiline, ...rest },
+  ref,
+) {
   const { theme } = useTheme();
   return (
     <TextInput

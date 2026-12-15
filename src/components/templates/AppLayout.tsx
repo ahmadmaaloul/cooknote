@@ -1,5 +1,14 @@
 import React from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, StatusBar, StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 import { Header, type HeaderProps } from '@/components/organisms';
 import { useTheme } from '@/theme';
@@ -34,23 +43,47 @@ export function AppLayout({
   const padding = padded ? theme.spacing.lg : 0;
 
   return (
-    <SafeAreaView edges={edges} style={[styles.root, { backgroundColor: theme.colors.background }]}>
-      <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} backgroundColor={theme.colors.background} />
+    <SafeAreaView
+      edges={edges}
+      style={[styles.root, { backgroundColor: theme.colors.background }]}
+    >
+      <StatusBar
+        barStyle={isDark ? 'light-content' : 'dark-content'}
+        backgroundColor={theme.colors.background}
+      />
       {header ? <Header {...header} /> : null}
-      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardAvoidingView
+        style={styles.flex}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
         {scroll ? (
           <ScrollView
             style={styles.flex}
-            contentContainerStyle={[{ padding, paddingBottom: padding + theme.spacing.xl }, contentStyle]}
+            contentContainerStyle={[
+              { padding, paddingBottom: padding + theme.spacing.xl },
+              contentStyle,
+            ]}
             keyboardShouldPersistTaps="handled"
-            keyboardDismissMode="interactive">
+            keyboardDismissMode="interactive"
+          >
             {children}
           </ScrollView>
         ) : (
-          <View style={[styles.flex, { padding }, contentStyle]}>{children}</View>
+          <View style={[styles.flex, { padding }, contentStyle]}>
+            {children}
+          </View>
         )}
         {footer ? (
-          <View style={[styles.footer, { padding: theme.spacing.lg, borderTopColor: theme.colors.border, backgroundColor: theme.colors.background }]}>
+          <View
+            style={[
+              styles.footer,
+              {
+                padding: theme.spacing.lg,
+                borderTopColor: theme.colors.border,
+                backgroundColor: theme.colors.background,
+              },
+            ]}
+          >
             {footer}
           </View>
         ) : null}

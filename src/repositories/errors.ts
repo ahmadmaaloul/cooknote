@@ -28,9 +28,12 @@ export class InvalidCatalogError extends Error {
   }
 }
 
-export const isRecipeNotFoundError = (error: unknown): error is RecipeNotFoundError =>
-  error instanceof RecipeNotFoundError;
+export const isRecipeNotFoundError = (
+  error: unknown,
+): error is RecipeNotFoundError => error instanceof RecipeNotFoundError;
 
 /** Message lisible pour n'importe quelle erreur capturée. */
 export const getErrorMessage = (error: unknown): string =>
-  error instanceof Error ? error.message : 'Une erreur inattendue est survenue.';
+  error instanceof Error
+    ? error.message
+    : 'Une erreur inattendue est survenue.';

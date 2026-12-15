@@ -5,7 +5,8 @@ jest.mock('react-native-quick-crypto', () => {
     __esModule: true,
     default: {
       randomBytes: size => crypto.randomBytes(size),
-      pbkdf2Sync: (password, salt, iterations, keylen) => crypto.pbkdf2Sync(password, salt, iterations, keylen, 'sha256'),
+      pbkdf2Sync: (password, salt, iterations, keylen) =>
+        crypto.pbkdf2Sync(password, salt, iterations, keylen, 'sha256'),
     },
   };
 });
@@ -23,5 +24,8 @@ jest.mock('@dr.pogodin/react-native-fs', () => ({
 
 // MMKV fournit son propre mock en environnement Jest ; seul le module Nitro natif doit être neutralisé.
 jest.mock('react-native-nitro-modules', () => ({
-  NitroModules: { createHybridObject: jest.fn(), hasHybridObject: jest.fn(() => false) },
+  NitroModules: {
+    createHybridObject: jest.fn(),
+    hasHybridObject: jest.fn(() => false),
+  },
 }));

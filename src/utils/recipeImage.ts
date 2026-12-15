@@ -33,7 +33,9 @@ const CATALOG_IMAGES: Record<string, ImageSourcePropType> = {
 };
 
 /** Renvoie la source d'image à afficher, ou `null` s'il n'y en a pas. */
-export function getRecipeImageSource(image: string): ImageSourcePropType | null {
+export function getRecipeImageSource(
+  image: string,
+): ImageSourcePropType | null {
   if (image.startsWith('file://') || image.startsWith('content://')) {
     return { uri: image };
   }

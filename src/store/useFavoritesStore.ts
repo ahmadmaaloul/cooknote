@@ -26,13 +26,20 @@ export const useFavoritesStore = create<FavoritesStore>()(
       toggleFavorite: (userId, recipeId) =>
         set(state => {
           const current = state.byUser[userId] ?? [];
-          const next = current.includes(recipeId) ? current.filter(id => id !== recipeId) : [recipeId, ...current];
+          const next = current.includes(recipeId)
+            ? current.filter(id => id !== recipeId)
+            : [recipeId, ...current];
           return { byUser: { ...state.byUser, [userId]: next } };
         }),
 
       removeFavorite: (userId, recipeId) =>
         set(state => ({
-          byUser: { ...state.byUser, [userId]: (state.byUser[userId] ?? []).filter(id => id !== recipeId) },
+          byUser: {
+            ...state.byUser,
+            [userId]: (state.byUser[userId] ?? []).filter(
+              id => id !== recipeId,
+            ),
+          },
         })),
 
       clearUserData: userId =>

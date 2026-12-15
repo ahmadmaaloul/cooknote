@@ -20,8 +20,14 @@ function CategoryTileComponent({ category, onPress }: CategoryTileProps) {
       onPress={() => onPress(category)}
       style={({ pressed }) => [
         styles.tile,
-        { backgroundColor: `${meta.color}22`, borderColor: `${meta.color}66`, borderRadius: theme.radius.lg, opacity: pressed ? 0.8 : 1 },
-      ]}>
+        {
+          backgroundColor: `${meta.color}22`,
+          borderColor: `${meta.color}66`,
+          borderRadius: theme.radius.lg,
+          opacity: pressed ? 0.8 : 1,
+        },
+      ]}
+    >
       <AppText style={styles.emoji}>{meta.emoji}</AppText>
       <AppText variant="subheading" style={{ color: meta.color }}>
         {meta.label}
@@ -33,6 +39,12 @@ function CategoryTileComponent({ category, onPress }: CategoryTileProps) {
 export const CategoryTile = memo(CategoryTileComponent);
 
 const styles = StyleSheet.create({
-  tile: { flex: 1, borderWidth: 1, paddingVertical: 18, alignItems: 'center', margin: 6 },
+  tile: {
+    flex: 1,
+    borderWidth: 1,
+    paddingVertical: 18,
+    alignItems: 'center',
+    margin: 6,
+  },
   emoji: { fontSize: 30, lineHeight: 38, marginBottom: 4 },
 });

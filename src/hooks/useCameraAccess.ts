@@ -1,13 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
 import { AppState, Linking } from 'react-native';
-import { Camera, type CameraPermissionStatus } from 'react-native-vision-camera';
+import {
+  Camera,
+  type CameraPermissionStatus,
+} from 'react-native-vision-camera';
 
 /**
  * État de la permission caméra + actions. Si l'utilisateur refuse, on affiche un message
  * et un lien vers les réglages ; l'état est relu au retour au premier plan.
  */
 export function useCameraAccess() {
-  const [status, setStatus] = useState<CameraPermissionStatus>(() => Camera.getCameraPermissionStatus());
+  const [status, setStatus] = useState<CameraPermissionStatus>(() =>
+    Camera.getCameraPermissionStatus(),
+  );
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', state => {
@@ -28,5 +33,11 @@ export function useCameraAccess() {
     Linking.openSettings();
   }, []);
 
-  return { status, isGranted: status === 'granted', isDenied: status === 'denied' || status === 'restricted', request, openSettings };
+  return {
+    status,
+    isGranted: status === 'granted',
+    isDenied: status === 'denied' || status === 'restricted',
+    request,
+    openSettings,
+  };
 }

@@ -15,7 +15,11 @@ interface ShoppingActions {
    *  Si la recette est déjà dans la liste, les ingrédients identiques sont fusionnés. */
   addFromRecipe: (userId: string, recipe: Recipe, servings: number) => number;
   toggleItem: (userId: string, itemId: string) => void;
-  setItemsChecked: (userId: string, itemIds: readonly string[], checked: boolean) => void;
+  setItemsChecked: (
+    userId: string,
+    itemIds: readonly string[],
+    checked: boolean,
+  ) => void;
   removeChecked: (userId: string) => void;
   clearAll: (userId: string) => void;
   clearUserData: (userId: string) => void;
@@ -25,7 +29,11 @@ export type ShoppingStore = ShoppingState & ShoppingActions;
 
 export const EMPTY_SHOPPING: ShoppingItem[] = [];
 
-const updateUserItems = (state: ShoppingState, userId: string, update: (items: ShoppingItem[]) => ShoppingItem[]) => ({
+const updateUserItems = (
+  state: ShoppingState,
+  userId: string,
+  update: (items: ShoppingItem[]) => ShoppingItem[],
+) => ({
   byUser: { ...state.byUser, [userId]: update(state.byUser[userId] ?? []) },
 });
 
@@ -35,20 +43,28 @@ export const useShoppingStore = create<ShoppingStore>()(
       byUser: {},
 
       addFromRecipe: (userId, recipe, servings) => {
-        const scaled = scaleIngredients(recipe.ingredients, recipe.servings, servings);
+        const scaled = scaleIngredients(
+          recipe.ingredients,
+          recipe.servings,
+          servings,
+        );
         const now = new Date().toISOString();
         set(state =>
           updateUserItems(state, userId, items => {
             const next = [...items];
             scaled.forEach(ingredient => {
               const sameIndex = next.findIndex(
-                item => item.recipeId === recipe.id && ingredientKey(item) === ingredientKey(ingredient),
+                item =>
+                  item.recipeId === recipe.id &&
+                  ingredientKey(item) === ingredientKey(ingredient),
               );
               const same = sameIndex >= 0 ? next[sameIndex] : undefined;
               if (same) {
                 next[sameIndex] = {
                   ...same,
-                  quantity: Math.round((same.quantity + ingredient.quantity) * 100) / 100,
+                  quantity:
+                    Math.round((same.quantity + ingredient.quantity) * 100) /
+                    100,
                   checked: false,
                 };
               } else {
@@ -70,17 +86,31 @@ export const useShoppingStore = create<ShoppingStore>()(
 
       toggleItem: (userId, itemId) =>
         set(state =>
-          updateUserItems(state, userId, items => items.map(item => (item.id === itemId ? { ...item, checked: !item.checked } : item))),
+          updateUserItems(state, userId, items =>
+            items.map(item =>
+              item.id === itemId ? { ...item, checked: !item.checked } : item,
+            ),
+          ),
         ),
 
       setItemsChecked: (userId, itemIds, checked) =>
         set(state =>
-          updateUserItems(state, userId, items => items.map(item => (itemIds.includes(item.id) ? { ...item, checked } : item))),
+          updateUserItems(state, userId, items =>
+            items.map(item =>
+              itemIds.includes(item.id) ? { ...item, checked } : item,
+            ),
+          ),
         ),
 
-      removeChecked: userId => set(state => updateUserItems(state, userId, items => items.filter(item => !item.checked))),
+      removeChecked: userId =>
+        set(state =>
+          updateUserItems(state, userId, items =>
+            items.filter(item => !item.checked),
+          ),
+        ),
 
-      clearAll: userId => set(state => updateUserItems(state, userId, () => [])),
+      clearAll: userId =>
+        set(state => updateUserItems(state, userId, () => [])),
 
       clearUserData: userId =>
         set(state => {

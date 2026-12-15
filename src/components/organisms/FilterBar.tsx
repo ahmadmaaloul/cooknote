@@ -15,10 +15,16 @@ export interface FilterBarProps {
 /** Organisme filtres : difficulté et durée maximale. */
 export function FilterBar({ filters, onChange }: FilterBarProps) {
   const toggleDifficulty = (difficulty: Difficulty) =>
-    onChange({ ...filters, difficulty: filters.difficulty === difficulty ? undefined : difficulty });
+    onChange({
+      ...filters,
+      difficulty: filters.difficulty === difficulty ? undefined : difficulty,
+    });
 
   const toggleDuration = (minutes: number) =>
-    onChange({ ...filters, maxDurationMin: filters.maxDurationMin === minutes ? undefined : minutes });
+    onChange({
+      ...filters,
+      maxDurationMin: filters.maxDurationMin === minutes ? undefined : minutes,
+    });
 
   return (
     <View>
@@ -27,7 +33,12 @@ export function FilterBar({ filters, onChange }: FilterBarProps) {
       </AppText>
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
         {DIFFICULTIES.map(difficulty => (
-          <Chip key={difficulty} label={DIFFICULTY_LABELS[difficulty]} selected={filters.difficulty === difficulty} onPress={() => toggleDifficulty(difficulty)} />
+          <Chip
+            key={difficulty}
+            label={DIFFICULTY_LABELS[difficulty]}
+            selected={filters.difficulty === difficulty}
+            onPress={() => toggleDifficulty(difficulty)}
+          />
         ))}
       </ScrollView>
       <AppText variant="label" tone="muted" style={styles.label}>
@@ -35,7 +46,12 @@ export function FilterBar({ filters, onChange }: FilterBarProps) {
       </AppText>
       <ScrollView horizontal showsHorizontalScrollIndicator={false}>
         {DURATIONS.map(minutes => (
-          <Chip key={minutes} label={`≤ ${minutes} min`} selected={filters.maxDurationMin === minutes} onPress={() => toggleDuration(minutes)} />
+          <Chip
+            key={minutes}
+            label={`≤ ${minutes} min`}
+            selected={filters.maxDurationMin === minutes}
+            onPress={() => toggleDuration(minutes)}
+          />
         ))}
       </ScrollView>
     </View>

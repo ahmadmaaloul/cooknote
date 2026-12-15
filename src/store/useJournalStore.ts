@@ -18,7 +18,8 @@ export type JournalStore = JournalState & JournalActions;
 
 export const EMPTY_JOURNAL: JournalEntry[] = [];
 
-const byDateDesc = (a: JournalEntry, b: JournalEntry) => b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt);
+const byDateDesc = (a: JournalEntry, b: JournalEntry) =>
+  b.date.localeCompare(a.date) || b.createdAt.localeCompare(a.createdAt);
 
 export const useJournalStore = create<JournalStore>()(
   persist(
@@ -26,14 +27,30 @@ export const useJournalStore = create<JournalStore>()(
       byUser: {},
 
       addEntry: (userId, input) => {
-        const entry: JournalEntry = { ...input, id: createId('entry'), createdAt: new Date().toISOString() };
-        set(state => ({ byUser: { ...state.byUser, [userId]: [entry, ...(state.byUser[userId] ?? [])].sort(byDateDesc) } }));
+        const entry: JournalEntry = {
+          ...input,
+          id: createId('entry'),
+          createdAt: new Date().toISOString(),
+        };
+        set(state => ({
+          byUser: {
+            ...state.byUser,
+            [userId]: [entry, ...(state.byUser[userId] ?? [])].sort(byDateDesc),
+          },
+        }));
         return entry;
       },
 
       deleteEntry: (userId, entryId) => {
         const entry = get().byUser[userId]?.find(item => item.id === entryId);
-        set(state => ({ byUser: { ...state.byUser, [userId]: (state.byUser[userId] ?? []).filter(item => item.id !== entryId) } }));
+        set(state => ({
+          byUser: {
+            ...state.byUser,
+            [userId]: (state.byUser[userId] ?? []).filter(
+              item => item.id !== entryId,
+            ),
+          },
+        }));
         return entry;
       },
 

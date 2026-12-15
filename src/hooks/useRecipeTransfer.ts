@@ -2,14 +2,20 @@ import { useCallback, useState } from 'react';
 import { Alert } from 'react-native';
 import { getErrorMessage } from '@/repositories';
 import { selectCustomRecipes, useRecipesStore } from '@/store/useRecipesStore';
-import { exportRecipesToFile, importRecipesFromFile, TransferCancelledError } from '@/utils/recipeTransfer';
+import {
+  exportRecipesToFile,
+  importRecipesFromFile,
+  TransferCancelledError,
+} from '@/utils/recipeTransfer';
 import { useUserId } from './useCurrentUser';
 
 /** Bonus : export / import des recettes personnelles en fichier JSON. */
 export function useRecipeTransfer() {
   const userId = useUserId();
   const customRecipes = useRecipesStore(selectCustomRecipes(userId));
-  const importCustomRecipes = useRecipesStore(state => state.importCustomRecipes);
+  const importCustomRecipes = useRecipesStore(
+    state => state.importCustomRecipes,
+  );
   const [busy, setBusy] = useState(false);
 
   const exportRecipes = useCallback(async () => {
@@ -20,7 +26,10 @@ export function useRecipeTransfer() {
     setBusy(true);
     try {
       const name = await exportRecipesToFile(customRecipes);
-      Alert.alert('Export réussi', `${customRecipes.length} recette(s) enregistrée(s) dans « ${name} ».`);
+      Alert.alert(
+        'Export réussi',
+        `${customRecipes.length} recette(s) enregistrée(s) dans « ${name} ».`,
+      );
     } catch (error) {
       if (!(error instanceof TransferCancelledError)) {
         Alert.alert('Export impossible', getErrorMessage(error));
@@ -41,7 +50,11 @@ export function useRecipeTransfer() {
       const skipped = recipes.length - added;
       Alert.alert(
         'Import terminé',
-        [`${added} recette(s) importée(s).`, skipped > 0 ? `${skipped} déjà présente(s).` : '', invalidCount > 0 ? `${invalidCount} invalide(s) ignorée(s).` : '']
+        [
+          `${added} recette(s) importée(s).`,
+          skipped > 0 ? `${skipped} déjà présente(s).` : '',
+          invalidCount > 0 ? `${invalidCount} invalide(s) ignorée(s).` : '',
+        ]
           .filter(Boolean)
           .join('\n'),
       );

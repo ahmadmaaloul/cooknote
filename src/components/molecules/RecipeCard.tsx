@@ -13,7 +13,13 @@ export interface RecipeCardProps {
 }
 
 /** Molécule carte de recette : image, titre, badges et durée. */
-function RecipeCardComponent({ recipe, onPress, onLongPress, isFavorite = false, compact = false }: RecipeCardProps) {
+function RecipeCardComponent({
+  recipe,
+  onPress,
+  onLongPress,
+  isFavorite = false,
+  compact = false,
+}: RecipeCardProps) {
   const { theme } = useTheme();
   const category = CATEGORY_META[recipe.category];
   return (
@@ -30,17 +36,32 @@ function RecipeCardComponent({ recipe, onPress, onLongPress, isFavorite = false,
           borderRadius: theme.radius.lg,
           opacity: pressed ? 0.85 : 1,
         },
-      ]}>
-      <RecipeImage image={recipe.image} style={compact ? styles.imageCompact : styles.image} />
+      ]}
+    >
+      <RecipeImage
+        image={recipe.image}
+        style={compact ? styles.imageCompact : styles.image}
+      />
       {isFavorite ? <AppText style={styles.favorite}>❤️</AppText> : null}
       <View style={styles.body}>
         <AppText variant="subheading" numberOfLines={2}>
           {recipe.title}
         </AppText>
         <View style={styles.badges}>
-          <Badge label={category.label} icon={category.emoji} color={category.color} />
-          <Badge label={DIFFICULTY_LABELS[recipe.difficulty]} color={theme.colors.textMuted} />
-          <Badge label={`${recipe.durationMin} min`} icon="⏱" color={theme.colors.textMuted} />
+          <Badge
+            label={category.label}
+            icon={category.emoji}
+            color={category.color}
+          />
+          <Badge
+            label={DIFFICULTY_LABELS[recipe.difficulty]}
+            color={theme.colors.textMuted}
+          />
+          <Badge
+            label={`${recipe.durationMin} min`}
+            icon="⏱"
+            color={theme.colors.textMuted}
+          />
         </View>
       </View>
     </Pressable>

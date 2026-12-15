@@ -1,6 +1,11 @@
 /** Catégories du catalogue. Ajouter une valeur ici fait échouer la compilation
  *  partout où un `Record<Category, …>` doit être complété (labels, couleurs…). */
-export type Category = 'petit-dejeuner' | 'entree' | 'plat' | 'dessert' | 'snack';
+export type Category =
+  | 'petit-dejeuner'
+  | 'entree'
+  | 'plat'
+  | 'dessert'
+  | 'snack';
 
 export type Difficulty = 'facile' | 'moyen' | 'difficile';
 

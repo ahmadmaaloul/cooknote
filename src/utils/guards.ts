@@ -8,7 +8,11 @@ export const CATEGORIES: readonly Category[] = [
   'snack',
 ];
 
-export const DIFFICULTIES: readonly Difficulty[] = ['facile', 'moyen', 'difficile'];
+export const DIFFICULTIES: readonly Difficulty[] = [
+  'facile',
+  'moyen',
+  'difficile',
+];
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -20,10 +24,12 @@ const isPositiveNumber = (value: unknown): value is number =>
   typeof value === 'number' && Number.isFinite(value) && value > 0;
 
 export const isCategory = (value: unknown): value is Category =>
-  typeof value === 'string' && (CATEGORIES as readonly string[]).includes(value);
+  typeof value === 'string' &&
+  (CATEGORIES as readonly string[]).includes(value);
 
 export const isDifficulty = (value: unknown): value is Difficulty =>
-  typeof value === 'string' && (DIFFICULTIES as readonly string[]).includes(value);
+  typeof value === 'string' &&
+  (DIFFICULTIES as readonly string[]).includes(value);
 
 export const isIngredient = (value: unknown): value is Ingredient =>
   isRecord(value) &&

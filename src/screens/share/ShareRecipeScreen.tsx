@@ -40,13 +40,29 @@ export function ShareRecipeScreen({ route }: Props) {
         <AppText tone="muted" center style={styles.hint}>
           Scannez ce code depuis l'onglet Carnet → « Scanner un QR ».
         </AppText>
-        <View style={[styles.qr, { backgroundColor: '#FFFFFF', borderRadius: theme.radius.lg }]}>
-          <QRCode value={qrValue} size={230} color="#2B211C" backgroundColor="#FFFFFF" />
+        <View
+          style={[
+            styles.qr,
+            { backgroundColor: '#FFFFFF', borderRadius: theme.radius.lg },
+          ]}
+        >
+          <QRCode
+            value={qrValue}
+            size={230}
+            color="#2B211C"
+            backgroundColor="#FFFFFF"
+          />
         </View>
         <AppText variant="caption" tone="muted" selectable>
           {qrValue}
         </AppText>
-        <Button title="Partager le lien" icon="📤" variant="secondary" onPress={shareLink} style={styles.button} />
+        <Button
+          title="Partager le lien"
+          icon="📤"
+          variant="secondary"
+          onPress={shareLink}
+          style={styles.button}
+        />
       </View>
     </AppLayout>
   );

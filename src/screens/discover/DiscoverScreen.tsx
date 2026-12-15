@@ -27,10 +27,16 @@ export function DiscoverScreen({ navigation }: Props) {
   const recipeOfDay = useRecipesStore(state => state.recipeOfDay);
   const search = useRecipesStore(state => state.search);
   const { loadRecipeOfDay, searchRecipes } = useRecipesStore(
-    useShallow(state => ({ loadRecipeOfDay: state.loadRecipeOfDay, searchRecipes: state.searchRecipes })),
+    useShallow(state => ({
+      loadRecipeOfDay: state.loadRecipeOfDay,
+      searchRecipes: state.searchRecipes,
+    })),
   );
 
-  const isSearching = debouncedQuery.trim().length > 0 || filters.difficulty !== undefined || filters.maxDurationMin !== undefined;
+  const isSearching =
+    debouncedQuery.trim().length > 0 ||
+    filters.difficulty !== undefined ||
+    filters.maxDurationMin !== undefined;
 
   useEffect(() => {
     if (recipeOfDay.status === 'idle') {
@@ -45,13 +51,20 @@ export function DiscoverScreen({ navigation }: Props) {
     }
   }, [debouncedQuery, filters, isSearching, searchRecipes]);
 
-  const retrySearch = useCallback(() => searchRecipes(debouncedQuery, filters), [debouncedQuery, filters, searchRecipes]);
+  const retrySearch = useCallback(
+    () => searchRecipes(debouncedQuery, filters),
+    [debouncedQuery, filters, searchRecipes],
+  );
 
   const openRecipe = useCallback(
-    (recipe: Recipe) => navigation.navigate('RecipeDetail', { recipeId: recipe.id }),
+    (recipe: Recipe) =>
+      navigation.navigate('RecipeDetail', { recipeId: recipe.id }),
     [navigation],
   );
-  const openCategory = useCallback((category: Category) => navigation.navigate('Category', { category }), [navigation]);
+  const openCategory = useCallback(
+    (category: Category) => navigation.navigate('Category', { category }),
+    [navigation],
+  );
 
   const header = useMemo(
     () => (
@@ -60,7 +73,11 @@ export function DiscoverScreen({ navigation }: Props) {
           ✨ Recette du jour
         </AppText>
         {recipeOfDay.status === 'error' ? (
-          <StateView type="error" message={recipeOfDay.error ?? ''} onRetry={loadRecipeOfDay} />
+          <StateView
+            type="error"
+            message={recipeOfDay.error ?? ''}
+            onRetry={loadRecipeOfDay}
+          />
         ) : recipeOfDay.recipe ? (
           <RecipeCard recipe={recipeOfDay.recipe} onPress={openRecipe} />
         ) : (
@@ -71,7 +88,9 @@ export function DiscoverScreen({ navigation }: Props) {
           icon="🎲"
           variant="secondary"
           compact
-          loading={recipeOfDay.status === 'loading' && recipeOfDay.recipe !== null}
+          loading={
+            recipeOfDay.status === 'loading' && recipeOfDay.recipe !== null
+          }
           onPress={loadRecipeOfDay}
           style={styles.reroll}
         />
@@ -83,8 +102,17 @@ export function DiscoverScreen({ navigation }: Props) {
         <FilterBar filters={filters} onChange={setFilters} />
 
         {isSearching ? (
-          <AppText variant="label" tone="muted" style={{ marginTop: theme.spacing.md, marginBottom: theme.spacing.sm }}>
-            {search.status === 'success' ? `${search.items.length} résultat(s)` : 'Recherche en cours…'}
+          <AppText
+            variant="label"
+            tone="muted"
+            style={{
+              marginTop: theme.spacing.md,
+              marginBottom: theme.spacing.sm,
+            }}
+          >
+            {search.status === 'success'
+              ? `${search.items.length} résultat(s)`
+              : 'Recherche en cours…'}
           </AppText>
         ) : (
           <>
@@ -96,7 +124,18 @@ export function DiscoverScreen({ navigation }: Props) {
         )}
       </View>
     ),
-    [filters, isSearching, loadRecipeOfDay, openCategory, openRecipe, query, recipeOfDay, search.items.length, search.status, theme.spacing],
+    [
+      filters,
+      isSearching,
+      loadRecipeOfDay,
+      openCategory,
+      openRecipe,
+      query,
+      recipeOfDay,
+      search.items.length,
+      search.status,
+      theme.spacing,
+    ],
   );
 
   return (

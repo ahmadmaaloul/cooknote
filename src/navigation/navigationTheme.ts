@@ -1,4 +1,8 @@
-import { DarkTheme, DefaultTheme, type Theme as NavigationTheme } from '@react-navigation/native';
+import {
+  DarkTheme,
+  DefaultTheme,
+  type Theme as NavigationTheme,
+} from '@react-navigation/native';
 import type { Theme } from '@/theme';
 
 /** Adapte le thème CookNote au thème de React Navigation (en-têtes, onglets). */

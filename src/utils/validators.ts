@@ -7,13 +7,17 @@ export const PASSWORD_MIN_LENGTH = 8;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export const validateName = (name: string): string | undefined =>
-  name.trim().length < 2 ? 'Le nom doit contenir au moins 2 caractères.' : undefined;
+  name.trim().length < 2
+    ? 'Le nom doit contenir au moins 2 caractères.'
+    : undefined;
 
 export const validateEmail = (email: string): string | undefined => {
   if (email.trim().length === 0) {
     return "L'email est obligatoire.";
   }
-  return EMAIL_REGEX.test(email.trim()) ? undefined : "Le format de l'email est invalide.";
+  return EMAIL_REGEX.test(email.trim())
+    ? undefined
+    : "Le format de l'email est invalide.";
 };
 
 export const validatePassword = (password: string): string | undefined =>
@@ -21,25 +25,36 @@ export const validatePassword = (password: string): string | undefined =>
     ? `Le mot de passe doit contenir au moins ${PASSWORD_MIN_LENGTH} caractères.`
     : undefined;
 
-export const validatePasswordConfirmation = (password: string, confirmation: string): string | undefined => {
+export const validatePasswordConfirmation = (
+  password: string,
+  confirmation: string,
+): string | undefined => {
   if (confirmation.length === 0) {
     return 'Veuillez confirmer le mot de passe.';
   }
-  return password === confirmation ? undefined : 'Les mots de passe ne correspondent pas.';
+  return password === confirmation
+    ? undefined
+    : 'Les mots de passe ne correspondent pas.';
 };
 
 /** Validation champ par champ du formulaire d'inscription. */
-export function validateRegister(input: RegisterInput): FieldErrors<RegisterInput> {
+export function validateRegister(
+  input: RegisterInput,
+): FieldErrors<RegisterInput> {
   const errors: FieldErrors<RegisterInput> = {
     name: validateName(input.name),
     email: validateEmail(input.email),
     password: validatePassword(input.password),
-    confirmPassword: validatePasswordConfirmation(input.password, input.confirmPassword),
+    confirmPassword: validatePasswordConfirmation(
+      input.password,
+      input.confirmPassword,
+    ),
   };
   return removeEmpty(errors);
 }
 
-export const hasErrors = <T>(errors: FieldErrors<T>): boolean => Object.keys(errors).length > 0;
+export const hasErrors = <T>(errors: FieldErrors<T>): boolean =>
+  Object.keys(errors).length > 0;
 
 function removeEmpty<T>(errors: FieldErrors<T>): FieldErrors<T> {
   return Object.fromEntries(
@@ -50,11 +65,17 @@ function removeEmpty<T>(errors: FieldErrors<T>): FieldErrors<T> {
 /* ---------- Formulaire recette ---------- */
 
 /** Ligne d'ingrédient en cours de saisie (la quantité est encore du texte). */
-export type IngredientDraft = Omit<Ingredient, 'quantity'> & { key: string; quantity: string };
+export type IngredientDraft = Omit<Ingredient, 'quantity'> & {
+  key: string;
+  quantity: string;
+};
 export type StepDraft = { key: string; text: string };
 
 /** Brouillon du formulaire : `Omit<Recipe, 'id'>` dont les nombres sont encore saisis en texte. */
-export type RecipeFormDraft = Omit<RecipeFormValues, 'ingredients' | 'steps' | 'durationMin' | 'servings'> & {
+export type RecipeFormDraft = Omit<
+  RecipeFormValues,
+  'ingredients' | 'steps' | 'durationMin' | 'servings'
+> & {
   durationMin: string;
   servings: string;
   ingredients: IngredientDraft[];
@@ -97,7 +118,9 @@ export interface RecipeFormValidation {
  * (= `Omit<Recipe, 'id'>`) prêtes à être enregistrées.
  * Règles : au moins 1 ingrédient et 1 étape, quantités numériques > 0.
  */
-export function validateRecipeForm(draft: RecipeFormDraft): RecipeFormValidation {
+export function validateRecipeForm(
+  draft: RecipeFormDraft,
+): RecipeFormValidation {
   const errors: RecipeFormErrors = {};
 
   if (draft.title.trim().length < 3) {
@@ -109,7 +132,10 @@ export function validateRecipeForm(draft: RecipeFormDraft): RecipeFormValidation
   if (!isDifficulty(draft.difficulty)) {
     errors.difficulty = 'Choisissez une difficulté.';
   }
-  if (!isPositiveNumberText(draft.durationMin) || !Number.isInteger(parseNumber(draft.durationMin))) {
+  if (
+    !isPositiveNumberText(draft.durationMin) ||
+    !Number.isInteger(parseNumber(draft.durationMin))
+  ) {
     errors.durationMin = 'La durée doit être un nombre entier de minutes > 0.';
   }
   const servings = parseNumber(draft.servings);
