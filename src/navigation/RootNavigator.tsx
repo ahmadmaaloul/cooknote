@@ -1,6 +1,5 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { PlaceholderScreen } from '@/screens/PlaceholderScreen';
 import { ProfileScreen } from '@/screens/profile';
 import { ScanQrScreen } from '@/screens/scan';
 import { ShareRecipeScreen } from '@/screens/share';
