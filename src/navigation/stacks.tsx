@@ -3,6 +3,7 @@ import { createNativeStackNavigator, type NativeStackNavigationOptions } from '@
 import { CategoryScreen, DiscoverScreen } from '@/screens/discover';
 import { PlaceholderScreen } from '@/screens/PlaceholderScreen';
 import { RecipeDetailScreen } from '@/screens/recipe';
+import { ShoppingListScreen } from '@/screens/shopping';
 import { HeaderProfileButton } from './HeaderProfileButton';
 import type { DiscoverStackParamList, JournalStackParamList, MyRecipesStackParamList, ShoppingStackParamList } from './types';
 
@@ -37,7 +38,7 @@ const ShoppingStack = createNativeStackNavigator<ShoppingStackParamList>();
 export function ShoppingNavigator() {
   return (
     <ShoppingStack.Navigator>
-      <ShoppingStack.Screen name="ShoppingList" component={PlaceholderScreen} options={{ ...rootScreenOptions, title: 'Courses' }} />
+      <ShoppingStack.Screen name="ShoppingList" component={ShoppingListScreen} options={{ ...rootScreenOptions, title: 'Courses' }} />
     </ShoppingStack.Navigator>
   );
 }
