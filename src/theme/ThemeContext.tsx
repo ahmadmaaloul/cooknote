@@ -1,7 +1,7 @@
 import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import { Appearance } from 'react-native';
 import { preferencesStorage, STORAGE_KEYS } from '@/store/storage';
-import { themes, type Theme, type ThemeMode } from './index';
+import { themes, type Theme, type ThemeMode } from './themes';
 
 interface ThemeContextValue {
   theme: Theme;
