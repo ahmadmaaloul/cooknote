@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { useNavigation, useRoute, type RouteProp } from '@react-navigation/native';
-import { AppText, Badge, RecipeImage } from '@/components/atoms';
+import { AppText, Badge, Button, RecipeImage } from '@/components/atoms';
 import { ServingsStepper, StateView } from '@/components/molecules';
 import { AppLayout } from '@/components/templates';
 import { useUserId } from '@/hooks/useCurrentUser';
+import { useFavoriteToggle } from '@/hooks/useFavorites';
 import type { DiscoverStackParamList } from '@/navigation/types';
 import { selectRecipeDetail, useRecipesStore } from '@/store/useRecipesStore';
 import { CATEGORY_META, DIFFICULTY_LABELS, useTheme } from '@/theme';
@@ -63,6 +64,7 @@ function RecipeDetailContent({ recipe }: { recipe: Recipe }) {
   const { theme } = useTheme();
   const [servings, setServings] = useState(() => clampServings(recipe.servings));
   const category = CATEGORY_META[recipe.category];
+  const { isFavorite, toggle: toggleFavorite } = useFavoriteToggle(recipe.id);
 
   // Quantités recalculées à l'affichage uniquement : la recette d'origine n'est pas modifiée.
   const scaledIngredients = useMemo(
@@ -80,6 +82,17 @@ function RecipeDetailContent({ recipe }: { recipe: Recipe }) {
           <Badge label={DIFFICULTY_LABELS[recipe.difficulty]} color={theme.colors.textMuted} />
           <Badge label={`${recipe.durationMin} min`} icon="⏱" color={theme.colors.textMuted} />
           {recipe.authorId ? <Badge label="Ma recette" icon="✍️" color={theme.colors.success} /> : null}
+        </View>
+
+        <View style={styles.actions}>
+          <Button
+            title={isFavorite ? 'Favori' : 'Ajouter aux favoris'}
+            icon={isFavorite ? '❤️' : '🤍'}
+            variant={isFavorite ? 'secondary' : 'ghost'}
+            onPress={toggleFavorite}
+            accessibilityLabel={isFavorite ? 'Retirer des favoris' : 'Ajouter aux favoris'}
+            style={styles.flex}
+          />
         </View>
 
         <View style={styles.sectionHeader}>
@@ -116,6 +129,7 @@ function RecipeDetailContent({ recipe }: { recipe: Recipe }) {
 const styles = StyleSheet.create({
   image: { height: 230 },
   badges: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 },
+  actions: { flexDirection: 'row', gap: 10, marginTop: 18 },
   sectionHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 24, marginBottom: 8 },
   ingredient: { flexDirection: 'row', paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth },
   flex: { flex: 1 },

@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useLayoutEffect } from 'react';
 import { AppLayout } from '@/components/templates';
 import { RecipeList } from '@/components/organisms';
 import type { DiscoverScreenProps } from '@/navigation/types';
+import { useFavoriteIds } from '@/hooks/useFavorites';
 import { useRecipesStore } from '@/store/useRecipesStore';
 import { CATEGORY_META } from '@/theme';
 import type { Recipe } from '@/types';
@@ -13,6 +14,7 @@ export function CategoryScreen({ navigation, route }: Props) {
   const listState = useRecipesStore(state => state.byCategory[category]);
   const loadCategory = useRecipesStore(state => state.loadCategory);
   const meta = CATEGORY_META[category];
+  const favoriteIds = useFavoriteIds();
 
   useLayoutEffect(() => {
     navigation.setOptions({ title: `${meta.emoji} ${meta.label}` });
@@ -33,6 +35,7 @@ export function CategoryScreen({ navigation, route }: Props) {
         error={listState?.error}
         onRetry={retry}
         onPressRecipe={openRecipe}
+        favoriteIds={favoriteIds}
         emptyTitle="Aucune recette dans cette catégorie"
       />
     </AppLayout>

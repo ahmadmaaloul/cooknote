@@ -7,6 +7,7 @@ import { CategoryGrid, FilterBar, RecipeList } from '@/components/organisms';
 import { AppLayout } from '@/components/templates';
 import { useDebounce } from '@/hooks/useDebounce';
 import type { DiscoverScreenProps } from '@/navigation/types';
+import { useFavoriteIds } from '@/hooks/useFavorites';
 import { useRecipesStore } from '@/store/useRecipesStore';
 import { useTheme } from '@/theme';
 import type { Category, Recipe, RecipeSearchFilters } from '@/types';
@@ -21,6 +22,7 @@ export function DiscoverScreen({ navigation }: Props) {
   const [query, setQuery] = useState('');
   const [filters, setFilters] = useState<RecipeSearchFilters>({});
   const debouncedQuery = useDebounce(query, SEARCH_DEBOUNCE_MS);
+  const favoriteIds = useFavoriteIds();
 
   const recipeOfDay = useRecipesStore(state => state.recipeOfDay);
   const search = useRecipesStore(state => state.search);
@@ -105,6 +107,7 @@ export function DiscoverScreen({ navigation }: Props) {
         error={search.error}
         onRetry={retrySearch}
         onPressRecipe={openRecipe}
+        favoriteIds={favoriteIds}
         ListHeaderComponent={header}
         hideEmptyState={!isSearching}
         emptyTitle="Aucune recette trouvée"
