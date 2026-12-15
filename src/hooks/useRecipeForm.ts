@@ -19,9 +19,13 @@ const emptyDraft = (): RecipeFormDraft => ({
 
 /** Convertit une recette existante en brouillon éditable (mode modification). */
 const draftFromRecipe = (recipe: Recipe): RecipeFormDraft => {
-  const { id: _id, ...values } = recipe;
   return {
-    ...values,
+    title: recipe.title,
+    category: recipe.category,
+    difficulty: recipe.difficulty,
+    image: recipe.image,
+    authorId: recipe.authorId,
+    createdAt: recipe.createdAt,
     durationMin: String(recipe.durationMin),
     servings: String(recipe.servings),
     ingredients: recipe.ingredients.map(ingredient => ({ ...ingredient, key: createId('ing'), quantity: String(ingredient.quantity) })),

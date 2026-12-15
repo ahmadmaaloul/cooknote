@@ -135,6 +135,6 @@ export const selectCurrentUser = (state: AuthStore): PublicUser | null => {
   if (!account) {
     return null;
   }
-  const { passwordHash: _hash, salt: _salt, ...publicUser } = account;
-  return publicUser;
+  // On n'expose jamais le hash ni le sel aux écrans.
+  return { id: account.id, name: account.name, email: account.email, createdAt: account.createdAt };
 };

@@ -16,6 +16,7 @@ export const hashPassword = (password: string, salt: string): string =>
   QuickCrypto.pbkdf2Sync(password, salt, ITERATIONS, KEY_LENGTH, DIGEST).toString('hex');
 
 /** Comparaison en temps constant pour ne pas révéler d'information par le temps de réponse. */
+/* eslint-disable no-bitwise -- comparaison en temps constant */
 export function safeEqual(a: string, b: string): boolean {
   if (a.length !== b.length) {
     return false;
@@ -26,6 +27,7 @@ export function safeEqual(a: string, b: string): boolean {
   }
   return diff === 0;
 }
+/* eslint-enable no-bitwise */
 
 export const verifyPassword = (password: string, salt: string, expectedHash: string): boolean =>
   safeEqual(hashPassword(password, salt), expectedHash);
