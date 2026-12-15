@@ -156,14 +156,13 @@ aucun import de MMKV ou du JSON depuis `screens/` ou `components/`.
 
 Les captures sont à placer dans `docs/screenshots/` (Connexion, Découvrir, Détail, Mes recettes, Courses, Carnet, Profil).
 
-## Git et répartition des tâches
+## Git et réalisation
 
 - Une branche par fonctionnalité (`feature/…`, `test/…`, `refactor/…`, `docs/…`), fusionnée dans `main` par
   `merge --no-ff` ; branches conservées sur GitHub.
 - Messages au format **Conventional Commits** (`feat:`, `fix:`, `refactor:`, `style:`, `docs:`, `chore:`, `test:`).
 - `.gitignore` : `node_modules/`, dossiers de build, keystores, fichiers `.env`, APK/AAB.
 
-| Membre | Tâches |
-|---|---|
-| Ahmed Maaloul (@ahmadmaaloul) | Mise en place du projet, design system, données et repository, stores Zustand, authentification, navigation, Découvrir, Mes recettes, Courses, Carnet, natif, bonus, tests, README |
-| *Binôme* | *À compléter* |
+Projet réalisé **individuellement** par **Ahmed Maaloul** ([@ahmadmaaloul](https://github.com/ahmadmaaloul)) :
+mise en place du projet, design system, données et repository, stores Zustand, authentification, navigation,
+Découvrir, Mes recettes, Courses, Carnet, fonctionnalités natives, bonus, tests et README.
