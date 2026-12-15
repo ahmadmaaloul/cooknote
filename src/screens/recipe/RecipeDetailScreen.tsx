@@ -9,6 +9,7 @@ import { useFavoriteToggle } from '@/hooks/useFavorites';
 import type { DiscoverStackParamList } from '@/navigation/types';
 import { selectRecipeDetail, useRecipesStore } from '@/store/useRecipesStore';
 import { useShoppingStore } from '@/store/useShoppingStore';
+import { deletePhoto } from '@/utils/photoStorage';
 import { CATEGORY_META, DIFFICULTY_LABELS, useTheme } from '@/theme';
 import type { Recipe } from '@/types';
 import { formatQuantity, scaleIngredients } from '@/utils/scaleQuantity';
@@ -69,6 +70,29 @@ function RecipeDetailContent({ recipe }: { recipe: Recipe }) {
   const navigation = useNavigation();
   const userId = useUserId();
   const addFromRecipe = useShoppingStore(state => state.addFromRecipe);
+  const deleteCustomRecipe = useRecipesStore(state => state.deleteCustomRecipe);
+  const isOwnRecipe = userId !== null && recipe.authorId === userId;
+
+  const editRecipe = useCallback(() => {
+    navigation.navigate('Main', { screen: 'MyRecipesTab', params: { screen: 'RecipeForm', params: { recipeId: recipe.id } } });
+  }, [navigation, recipe.id]);
+
+  const confirmDelete = useCallback(() => {
+    Alert.alert('Supprimer la recette ?', `« ${recipe.title} » sera définitivement supprimée.`, [
+      { text: 'Annuler', style: 'cancel' },
+      {
+        text: 'Supprimer',
+        style: 'destructive',
+        onPress: () => {
+          if (userId) {
+            navigation.goBack();
+            deleteCustomRecipe(userId, recipe.id);
+            deletePhoto(recipe.image);
+          }
+        },
+      },
+    ]);
+  }, [deleteCustomRecipe, navigation, recipe.id, recipe.image, recipe.title, userId]);
 
   const addToShoppingList = useCallback(() => {
     if (!userId) {
@@ -110,6 +134,12 @@ function RecipeDetailContent({ recipe }: { recipe: Recipe }) {
           />
         </View>
         <Button title="Ajouter à ma liste de courses" icon="🛒" onPress={addToShoppingList} style={styles.shoppingButton} />
+        {isOwnRecipe ? (
+          <View style={styles.actions}>
+            <Button title="Modifier" icon="✏️" variant="ghost" compact onPress={editRecipe} style={styles.flex} />
+            <Button title="Supprimer" icon="🗑️" variant="danger" compact onPress={confirmDelete} style={styles.flex} />
+          </View>
+        ) : null}
 
         <View style={styles.sectionHeader}>
           <AppText variant="heading">Ingrédients</AppText>
