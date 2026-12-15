@@ -6,6 +6,7 @@ import { RecipeList } from '@/components/organisms';
 import { AppLayout } from '@/components/templates';
 import { useUserId } from '@/hooks/useCurrentUser';
 import { useFavoriteIds } from '@/hooks/useFavorites';
+import { useRecipeTransfer } from '@/hooks/useRecipeTransfer';
 import type { MyRecipesScreenProps } from '@/navigation/types';
 import { selectCustomRecipes, useRecipesStore } from '@/store/useRecipesStore';
 import { useTheme } from '@/theme';
@@ -29,6 +30,7 @@ export function MyRecipesScreen({ navigation }: Props) {
   const catalog = useRecipesStore(state => state.catalog);
   const loadCatalog = useRecipesStore(state => state.loadCatalog);
   const deleteCustomRecipe = useRecipesStore(state => state.deleteCustomRecipe);
+  const transfer = useRecipeTransfer();
 
   useEffect(() => {
     if (catalog.status === 'idle') {
@@ -38,27 +40,39 @@ export function MyRecipesScreen({ navigation }: Props) {
 
   // Favoris = recettes du catalogue ou personnelles dont l'id est dans la liste.
   const favorites = useMemo(() => {
-    const all = new Map<string, Recipe>([...catalog.items, ...customRecipes].map(recipe => [recipe.id, recipe]));
-    return favoriteIds.map(id => all.get(id)).filter((recipe): recipe is Recipe => recipe !== undefined);
+    const all = new Map<string, Recipe>(
+      [...catalog.items, ...customRecipes].map(recipe => [recipe.id, recipe]),
+    );
+    return favoriteIds
+      .map(id => all.get(id))
+      .filter((recipe): recipe is Recipe => recipe !== undefined);
   }, [catalog.items, customRecipes, favoriteIds]);
 
-  const openRecipe = useCallback((recipe: Recipe) => navigation.navigate('RecipeDetail', { recipeId: recipe.id }), [navigation]);
+  const openRecipe = useCallback(
+    (recipe: Recipe) =>
+      navigation.navigate('RecipeDetail', { recipeId: recipe.id }),
+    [navigation],
+  );
 
   const confirmDelete = useCallback(
     (recipe: Recipe) => {
-      Alert.alert('Supprimer la recette ?', `« ${recipe.title} » sera définitivement supprimée.`, [
-        { text: 'Annuler', style: 'cancel' },
-        {
-          text: 'Supprimer',
-          style: 'destructive',
-          onPress: () => {
-            if (userId) {
-              deleteCustomRecipe(userId, recipe.id);
-              deletePhoto(recipe.image);
-            }
+      Alert.alert(
+        'Supprimer la recette ?',
+        `« ${recipe.title} » sera définitivement supprimée.`,
+        [
+          { text: 'Annuler', style: 'cancel' },
+          {
+            text: 'Supprimer',
+            style: 'destructive',
+            onPress: () => {
+              if (userId) {
+                deleteCustomRecipe(userId, recipe.id);
+                deletePhoto(recipe.image);
+              }
+            },
           },
-        },
-      ]);
+        ],
+      );
     },
     [deleteCustomRecipe, userId],
   );
@@ -68,9 +82,53 @@ export function MyRecipesScreen({ navigation }: Props) {
   return (
     <AppLayout
       padded={false}
-      footer={<Button title="Créer une recette" icon="➕" onPress={() => navigation.navigate('RecipeForm', {})} />}>
-      <View style={{ paddingHorizontal: theme.spacing.lg, paddingTop: theme.spacing.md }}>
-        <SegmentedControl segments={SEGMENTS} value={segment} onChange={setSegment} />
+      footer={
+        <Button
+          title="Créer une recette"
+          icon="➕"
+          onPress={() => navigation.navigate('RecipeForm', {})}
+        />
+      }
+    >
+      <View
+        style={{
+          paddingHorizontal: theme.spacing.lg,
+          paddingTop: theme.spacing.md,
+        }}
+      >
+        <SegmentedControl
+          segments={SEGMENTS}
+          value={segment}
+          onChange={setSegment}
+        />
+        {isFavorites ? null : (
+          <View
+            style={{
+              flexDirection: 'row',
+              gap: theme.spacing.sm,
+              marginTop: theme.spacing.md,
+            }}
+          >
+            <Button
+              title="Exporter (JSON)"
+              icon="📤"
+              variant="ghost"
+              compact
+              disabled={transfer.busy}
+              onPress={transfer.exportRecipes}
+              style={{ flex: 1 }}
+            />
+            <Button
+              title="Importer"
+              icon="📥"
+              variant="ghost"
+              compact
+              disabled={transfer.busy}
+              onPress={transfer.importRecipes}
+              style={{ flex: 1 }}
+            />
+          </View>
+        )}
       </View>
       <RecipeList
         recipes={isFavorites ? favorites : customRecipes}
@@ -80,7 +138,9 @@ export function MyRecipesScreen({ navigation }: Props) {
         onPressRecipe={openRecipe}
         onLongPressRecipe={isFavorites ? undefined : confirmDelete}
         favoriteIds={favoriteIds}
-        emptyTitle={isFavorites ? 'Pas encore de favoris' : 'Aucune recette créée'}
+        emptyTitle={
+          isFavorites ? 'Pas encore de favoris' : 'Aucune recette créée'
+        }
         emptyMessage={
           isFavorites
             ? 'Touchez ❤️ sur une recette pour la retrouver ici.'
@@ -90,4 +150,3 @@ export function MyRecipesScreen({ navigation }: Props) {
     </AppLayout>
   );
 }
-
