@@ -20,3 +20,8 @@ jest.mock('@dr.pogodin/react-native-fs', () => ({
   readFile: jest.fn(async () => '[]'),
   writeFile: jest.fn(async () => undefined),
 }));
+
+// MMKV fournit son propre mock en environnement Jest ; seul le module Nitro natif doit être neutralisé.
+jest.mock('react-native-nitro-modules', () => ({
+  NitroModules: { createHybridObject: jest.fn(), hasHybridObject: jest.fn(() => false) },
+}));
