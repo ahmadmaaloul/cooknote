@@ -1,6 +1,7 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { PlaceholderScreen } from '@/screens/PlaceholderScreen';
+import { ScanQrScreen } from '@/screens/scan';
 import { selectIsAuthenticated, useAuthStore } from '@/store/useAuthStore';
 import { AppTabs } from './AppTabs';
 import { AuthStack } from './AuthStack';
@@ -21,7 +22,7 @@ export function RootNavigator() {
           <Stack.Screen name="Main" component={AppTabs} />
           <Stack.Screen name="Profile" component={PlaceholderScreen} options={{ headerShown: true, title: 'Profil' }} />
           <Stack.Group screenOptions={{ presentation: 'modal', headerShown: true }}>
-            <Stack.Screen name="ScanQr" component={PlaceholderScreen} options={{ title: 'Scanner un QR code' }} />
+            <Stack.Screen name="ScanQr" component={ScanQrScreen} options={{ title: 'Scanner un QR code' }} />
             <Stack.Screen name="ShareRecipe" component={PlaceholderScreen} options={{ title: 'Partager la recette' }} />
           </Stack.Group>
         </Stack.Group>
