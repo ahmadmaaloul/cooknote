@@ -6,7 +6,7 @@ import { PhotoPicker, RecipePickerModal } from '@/components/organisms';
 import { AppLayout } from '@/components/templates';
 import { useUserId } from '@/hooks/useCurrentUser';
 import type { JournalScreenProps } from '@/navigation/types';
-import { getErrorMessage, isRecipeNotFoundError } from '@/repositories';
+import { getErrorMessage, isRecipeNotFoundError } from '@/utils/errors';
 import { useJournalStore } from '@/store/useJournalStore';
 import { useRecipesStore } from '@/store/useRecipesStore';
 import { useTheme } from '@/theme';

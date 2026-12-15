@@ -3,7 +3,7 @@ import { Alert, Modal, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Camera, useCameraDevice } from 'react-native-vision-camera';
 import { AppText, IconButton } from '@/components/atoms';
-import { getErrorMessage } from '@/repositories';
+import { getErrorMessage } from '@/utils/errors';
 import { CameraPermissionGate } from './CameraPermissionGate';
 
 export interface CameraCaptureModalProps {

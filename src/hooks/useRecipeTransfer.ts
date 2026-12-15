@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { Alert } from 'react-native';
-import { getErrorMessage } from '@/repositories';
+import { getErrorMessage } from '@/utils/errors';
 import { selectCustomRecipes, useRecipesStore } from '@/store/useRecipesStore';
 import {
   exportRecipesToFile,

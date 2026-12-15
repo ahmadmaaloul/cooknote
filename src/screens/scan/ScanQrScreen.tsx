@@ -11,7 +11,7 @@ import { AppText, Button } from '@/components/atoms';
 import { CameraPermissionGate } from '@/components/organisms';
 import { useUserId } from '@/hooks/useCurrentUser';
 import type { RootScreenProps } from '@/navigation/types';
-import { getErrorMessage, isRecipeNotFoundError } from '@/repositories';
+import { getErrorMessage, isRecipeNotFoundError } from '@/utils/errors';
 import { useRecipesStore } from '@/store/useRecipesStore';
 import { parseRecipeQrValue } from '@/utils/qrCode';
 
