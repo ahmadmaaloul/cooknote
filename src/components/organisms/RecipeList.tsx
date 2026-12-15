@@ -10,6 +10,7 @@ export interface RecipeListProps {
   error?: string | null;
   onRetry?: () => void;
   onPressRecipe: (recipe: Recipe) => void;
+  onLongPressRecipe?: (recipe: Recipe) => void;
   favoriteIds?: readonly string[];
   emptyTitle?: string;
   emptyMessage?: string;
@@ -26,6 +27,7 @@ export function RecipeList({
   error,
   onRetry,
   onPressRecipe,
+  onLongPressRecipe,
   favoriteIds = [],
   emptyTitle = 'Aucune recette',
   emptyMessage,
@@ -36,8 +38,15 @@ export function RecipeList({
   const { theme } = useTheme();
 
   const renderItem = useCallback<ListRenderItem<Recipe>>(
-    ({ item }) => <RecipeCard recipe={item} onPress={onPressRecipe} isFavorite={favoriteIds.includes(item.id)} />,
-    [favoriteIds, onPressRecipe],
+    ({ item }) => (
+      <RecipeCard
+        recipe={item}
+        onPress={onPressRecipe}
+        onLongPress={onLongPressRecipe}
+        isFavorite={favoriteIds.includes(item.id)}
+      />
+    ),
+    [favoriteIds, onLongPressRecipe, onPressRecipe],
   );
 
   const renderEmpty = () => {
@@ -45,9 +54,22 @@ export function RecipeList({
       return <StateView type="loading" />;
     }
     if (status === 'error') {
-      return <StateView type="error" message={error ?? 'Erreur inconnue.'} onRetry={onRetry ?? (() => undefined)} />;
+      return (
+        <StateView
+          type="error"
+          message={error ?? 'Erreur inconnue.'}
+          onRetry={onRetry ?? (() => undefined)}
+        />
+      );
     }
-    return <StateView type="empty" title={emptyTitle} message={emptyMessage} icon="🔎" />;
+    return (
+      <StateView
+        type="empty"
+        title={emptyTitle}
+        message={emptyMessage}
+        icon="🔎"
+      />
+    );
   };
 
   const showData = status === 'success';
