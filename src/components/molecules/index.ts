@@ -10,3 +10,5 @@ export type { Segment } from './SegmentedControl';
 export { StateView } from './StateView';
 export type { StateViewProps } from './StateView';
 export { ShoppingItemRow } from './ShoppingItemRow';
+export { SettingRow } from './SettingRow';
+export { StatTile } from './StatTile';
